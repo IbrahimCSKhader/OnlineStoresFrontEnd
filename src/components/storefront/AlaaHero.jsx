@@ -1,3 +1,4 @@
+import { getAlaaBookInfo } from "../../theme/alaaBooks.js";
 import { Link } from "react-router-dom";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
@@ -9,6 +10,8 @@ import { buildStorefrontPath } from "../../utils/customDomain.js";
 export default function AlaaHero({ store, products, buildPath }) {
   const path = (suffix = "") => buildPath(buildStorefrontPath(store.slug, suffix));
   const books = products.filter(p => getProductImage(p)).slice(0, 4);
+  const featured = books.find(book => getAlaaBookInfo(store, book));
+  const featuredInfo = getAlaaBookInfo(store, featured);
   return <>
     <section className="alaa-hero">
       <div className="alaa-hero__top">
@@ -34,7 +37,7 @@ export default function AlaaHero({ store, products, buildPath }) {
       <a className="alaa-hero__down" href="#store-catalog" aria-label="تصفح الإصدارات"><KeyboardDoubleArrowDownRoundedIcon /></a>
     </section>
     <section className="alaa-promos" aria-label="اكتشف المكتبة">
-      <Link to={path("/products")} className={`alaa-promo${books.length ? " alaa-promo--illustrated" : ""}`}>{books.length > 0 && <img src={resolveAssetUrl(getProductImage(books[0]))} alt="" loading="lazy" />}<span>إصدارات الاء روب</span><h2>اختر كتابك القادم</h2><p>تصفّح الكتب واكتشف حكاية جديدة</p><b>تصفّح الإصدارات ←</b></Link>
+      <Link to={path(featured ? `/product/${featured.id}` : "/products")} className={`alaa-promo${books.length ? " alaa-promo--illustrated" : ""}`}>{books.length > 0 && <img src={resolveAssetUrl(getProductImage(books[0]))} alt="" loading="lazy" />}<span>{featuredInfo?.genre || "إصدارات الاء روب"}</span><h2>{featuredInfo?.title || "اختر كتابك القادم"}</h2><p>{featuredInfo?.shortDescription || "تصفّح الكتب واكتشف حكاية جديدة"}</p><b>اكتشف الكتاب ←</b></Link>
       <a href="#alaa-author" className="alaa-promo alaa-promo--green"><span>من قلم الاء</span><h2>كلمات تلامس القلب</h2><p>تعرّف على الكاتبة وإصداراتها</p><b>عن الكاتبة ←</b></a>
     </section>
   </>;

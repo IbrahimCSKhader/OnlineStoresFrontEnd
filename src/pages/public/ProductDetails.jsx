@@ -1,3 +1,4 @@
+import AlaaBookDetails from "../../components/storefront/AlaaBookDetails.jsx";
 import { buildInstagramMessageUrl, getStoreContactEntries } from "../../utils/storeContacts.js";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -740,6 +741,8 @@ export default function ProductDetails() {
                   </Box>
                 </>
               ) : null}
+
+              <AlaaBookDetails store={store} product={product} />
 
               {attributes.length ? (
                 <>

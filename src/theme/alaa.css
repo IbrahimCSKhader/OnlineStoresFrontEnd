@@ -96,3 +96,15 @@
 
 .alaa-promo--illustrated { position:relative; overflow:hidden; padding-inline-end:110px; }
 .alaa-promo--illustrated > img { position:absolute; inset-inline-end:18px; bottom:-8px; width:78px; height:125px; object-fit:contain; transform:rotate(-8deg); border-radius:5px; }
+
+.store-layout--alaa .app-navbar .app-navbar__cart { margin-top:0; color:#83867e; }
+.store-layout--alaa .app-navbar__cart-icon { width:22px; height:22px; background:transparent; color:inherit; box-shadow:none; border-radius:0; }
+.store-layout--alaa .app-navbar .app-navbar__action { min-height:44px; border:0; box-shadow:none; }
+.store-layout--alaa .app-navbar .app-navbar__action[aria-current="page"] { color:#0b4d38; background:transparent; }
+.alaa-book-details { border-top:1px dashed #ced9ce; padding-top:20px; }
+.alaa-book-details h3 { margin:0 0 16px; font-size:19px; color:#164f39; }
+.alaa-book-details dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
+.alaa-book-details dl > div { background:#f5f6f0; border-radius:10px; padding:12px; }
+.alaa-book-details dt { font-size:11px; color:#748171; margin-bottom:4px; }
+.alaa-book-details dd { margin:0; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+.alaa-book-details > a { display:inline-block; margin-top:14px; font-size:11px; color:#62765e; text-decoration:underline; }
