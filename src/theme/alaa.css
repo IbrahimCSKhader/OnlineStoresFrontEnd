@@ -108,3 +108,34 @@
 .alaa-book-details dt { font-size:11px; color:#748171; margin-bottom:4px; }
 .alaa-book-details dd { margin:0; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
 .alaa-book-details > a { display:inline-block; margin-top:14px; font-size:11px; color:#62765e; text-decoration:underline; }
+
+/* Compact opening and identical cover frames on every catalog route. */
+.alaa-hero { padding-block:30px; }
+.alaa-hero__releases { max-width:600px; margin-inline:auto; }
+.alaa-hero__books img { max-height:180px; }
+.store-layout--alaa.store-layout .storefront-page .product-card__media {
+  aspect-ratio:auto; height:200px; min-height:200px; max-height:200px;
+  display:flex; align-items:center; justify-content:center; padding:18px 24px;
+  box-sizing:border-box; flex:none;
+}
+.store-layout--alaa.store-layout .storefront-page .product-card__image {
+  width:100%; height:100%; max-width:130px; max-height:164px; object-fit:contain;
+}
+.store-layout--alaa.store-layout .storefront-page .product-card__title { min-height:3em; }
+@media(max-width:600px) {
+  .alaa-hero { padding:28px 13px; margin-bottom:16px; }
+  .alaa-hero__books img { max-height:115px; }
+  .store-layout--alaa.store-layout .storefront-page .product-card__media {
+    height:184px; min-height:184px; max-height:184px; padding:18px 22px;
+  }
+  .store-layout--alaa.store-layout .storefront-page .product-card__image { max-height:148px; max-width:105px; }
+}
+
+/* Same visible cover box, including sources with baked-in white padding. */
+.store-layout--alaa .product-card__media .alaa-cover {
+ display:block; width:104px; height:148px; max-width:100%; object-fit:contain; flex:none;
+}
+@media(max-width:360px) {
+ .store-layout--alaa.store-layout .storefront-page .product-card__media { padding-inline:12px; }
+ .store-layout--alaa .product-card__media .alaa-cover { width:92px; height:138px; }
+}

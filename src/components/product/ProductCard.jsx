@@ -2,6 +2,7 @@ import { offerSavingsPercent } from "../../utils/offers.js";
 import useOffers from "../../hooks/offers/useOffers.js";
 import OfferBadge from "../offers/OfferBadge.jsx";
 import useStorefrontLanguage from "../../hooks/storefront/useStorefrontLanguage.js";
+import AlaaCover from "../storefront/AlaaCover.jsx";
 import { memo, useRef, useState } from "react";
 import IconButton from "@mui/material/IconButton";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
@@ -151,7 +152,7 @@ function ProductCard({
       >
         <Box className="product-card__media">
           {bundle && <OfferBadge>{t("وفر")} {offerSavingsPercent(bundle)}%</OfferBadge>}
-          {image ? (
+          {image ? (alaa ? <AlaaCover src={image} alt={normalizedProduct.name} /> :
             <img
               src={image}
               alt={normalizedProduct.name}

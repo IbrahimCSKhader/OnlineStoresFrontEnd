@@ -18,6 +18,7 @@ import { normalizeStoreThemeTemplate } from "../constants/storeThemeTemplates.js
 import "./StoreLayout.css";
 import { isAlaaStore } from "../theme/alaaTheme.js";
 import "../theme/alaa.css";
+import "../theme/veloura.css";
 
 export default function StoreLayout() {
   const { slug = "" } = useParams();
@@ -37,6 +38,7 @@ export default function StoreLayout() {
   const hasAppNavbarTemplate =
     normalizeStoreThemeTemplate(store?.themeTemplate ?? store?.ThemeTemplate) === "O";
   const alaa = isAlaaStore(store);
+  const veloura = effectiveSlug.toLowerCase() === "veloura-luxe";
   const appNavbar = Boolean(store?.id) && (alaa || useBottomNavigation || (!isSallabasket && hasAppNavbarTemplate));
 
   useStoreInstallManifest(effectiveSlug);
@@ -52,7 +54,7 @@ export default function StoreLayout() {
       storeSlug={effectiveSlug}
       disabled={isOwnerPreview || store?.isActive === false}
     >
-      <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}`} dir={dir} lang={locale}>
+      <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}`} dir={dir} lang={locale}>
         <Header appNavbar={appNavbar} />
         <Box component="main" className="store-layout__content">
           {isOwnerPreview ? (

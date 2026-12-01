@@ -1,0 +1,54 @@
+/* VELOURA's commissioned identity stays inside its own storefront. */
+.store-layout--veloura {
+ --primary:#89642f; --primary-container:#f3e8d5; --on-primary:#fff;
+ --background:#fffdfa; --surface-card:#fff; --surface-low:#faf7f2;
+ --text-primary:#302a25; --text-secondary:#74695f; --border-subtle:#e8dfd3;
+ background:#fffdfa; color:#302a25;
+}
+.store-layout--veloura .store-layout__content { max-width:1280px; }
+.store-layout--veloura .page-store-details { padding-top:18px; gap:44px; }
+.veloura-intro { overflow:hidden; border:1px solid #e8dfd3; background:#fff; border-radius:6px; }
+.veloura-intro__note { background:#322b24; color:#f6e9d6; text-align:center; padding:10px 16px; font-size:14px; letter-spacing:.03em; }
+.veloura-intro__cover { background:#f5eee9; }
+.veloura-intro__cover img { display:block; width:100%; height:auto; aspect-ratio:3/1; object-fit:cover; }
+.veloura-intro__editorial { display:grid; grid-template-columns:1.35fr 1fr; }
+.veloura-intro__copy { padding:50px 60px; }
+.veloura-kicker { display:block; color:#89642f; font-size:12px; letter-spacing:.2em; line-height:1.8; }
+.veloura-intro h1 { font-size:clamp(36px,4.4vw,64px); font-weight:500; line-height:1.35; margin:18px 0; }
+.veloura-intro h1 em { font-style:normal; color:#89642f; }
+.veloura-intro__copy p { max-width:440px; font-size:16px; line-height:1.95; color:#74695f; }
+.veloura-intro__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.veloura-intro__actions a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 24px; border:1px solid #89642f; color:#fff; background:#89642f; border-radius:3px; font-size:15px; }
+.veloura-intro__actions a + a { background:#fff; color:#725225; }
+.veloura-intro__actions a:hover { background:#62471f; color:#fff; }
+.veloura-intro__signature { align-self:center; margin:32px 48px; padding:44px 24px; text-align:center; border:1px solid #d6c19c; border-radius:160px 160px 4px 4px; background:linear-gradient(135deg,#fff,#f7f0e4); }
+.veloura-intro__signature > span:first-child { font-family:Georgia,serif; font-size:clamp(24px,3vw,40px); color:#89642f; letter-spacing:.08em; }
+.veloura-intro__signature > i { display:block; font-family:Georgia,serif; font-size:42px; color:#a88650; }
+.veloura-intro__rule { width:40px; height:1px; background:#b99a62; margin:24px auto; }
+.veloura-intro__signature p { font-size:18px; line-height:1.9; margin-bottom:24px; }
+.veloura-values { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #e8dfd3; background:#fcfaf6; }
+.veloura-values > * { padding:24px 14px; text-align:center; color:inherit; }
+.veloura-values > * + * { border-inline-start:1px solid #e8dfd3; }
+.veloura-values b,.veloura-values span { display:block; }
+.veloura-values b { font-size:16px; font-weight:600; }
+.veloura-values span { font-size:14px; color:#74695f; margin-top:6px; }
+.store-layout--veloura .page-store-details__category-card { border-radius:80px 80px 8px 8px; border:1px solid #ded1bd; box-shadow:none; min-height:155px; }
+.store-layout--veloura .page-store-details__category-card .MuiTypography-root { color:#302a25; }
+.store-layout--veloura .product-card { border-radius:6px; border:1px solid #e8dfd3; box-shadow:none; }
+.store-layout--veloura .product-card__media { border-radius:3px; background:#f7f3ed; }
+.store-layout--veloura .storefront-section__head h3 { font-weight:500; }
+.store-layout--veloura .app-navbar { background:#fffdf9; border-color:#e8dfd3; }
+.store-layout--veloura a:focus-visible { outline:3px solid #89642f; outline-offset:4px; }
+@media(max-width:600px) {
+ .store-layout--veloura .page-store-details { gap:28px; }
+ .veloura-intro__editorial { grid-template-columns:1fr; }
+ .veloura-intro__copy { padding:28px 24px 32px; }
+ .veloura-intro h1 { font-size:40px; }
+ .veloura-intro__signature { display:none; }
+ .veloura-intro__cover img { aspect-ratio:2.35/1; object-fit:contain; }
+ .veloura-intro__actions a { flex:1; padding:10px 12px; }
+ .veloura-kicker { letter-spacing:.12em; }
+ .veloura-values { grid-template-columns:1fr; }
+ .veloura-values > * { padding:16px 12px; }
+ .veloura-values > * + * { border-inline-start:0; border-top:1px solid #e8dfd3; }
+}

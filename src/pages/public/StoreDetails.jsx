@@ -45,6 +45,7 @@ import { JUBEH_STORE_SLUG } from "../../theme/storeThemeConfig.js";
 import { showStoreStatistics } from "../../theme/storeAppearance.js";
 import "./StoreDetails.css";
 import { isAlaaStore } from "../../theme/alaaTheme.js";
+import VelouraHero from "../../components/storefront/VelouraHero.jsx";
 import AlaaHero from "../../components/storefront/AlaaHero.jsx";
 
 const CATALOG_PAGE_SIZE = 12;
@@ -134,6 +135,7 @@ export default function StoreDetails() {
   const templateCode = String(store?.themeTemplate ?? store?.ThemeTemplate).toUpperCase();
   const categoryGrid = templateCode === "C";
   const alaa = isAlaaStore(store);
+  const veloura = store?.slug?.toLowerCase() === "veloura-luxe";
   const library = templateCode === "K" || alaa;
   const categorySummary = useMemo(
     () => categories,
@@ -243,7 +245,7 @@ export default function StoreDetails() {
         <Alert severity="success">{t("تمت إضافة المنتج إلى السلة.")}</Alert>
       ) : null}
 
-      {alaa ? <AlaaHero store={store} products={products.filter(isProductActive)} buildPath={buildStorePreviewPath} /> : <SurfaceCard variant="hero" className={logoCover ? "page-store-details__hero page-store-details__hero--logo" : "page-store-details__hero"}>
+      {alaa ? <AlaaHero store={store} products={products.filter(isProductActive)} buildPath={buildStorePreviewPath} /> : veloura ? <VelouraHero store={store} buildPath={buildStorePreviewPath} /> : <SurfaceCard variant="hero" className={logoCover ? "page-store-details__hero page-store-details__hero--logo" : "page-store-details__hero"}>
         <Box className="page-store-details__brand-row">
           {logoImage ? (
             <img src={logoImage} alt="" className="storefront-logo" decoding="async" />
@@ -262,15 +264,15 @@ export default function StoreDetails() {
       </SurfaceCard>}
 
       {!categoryGrid && <>
-      {!library && store.isActive !== false && showStoreStatistics(store) && (
+      {!library && !veloura && store.isActive !== false && showStoreStatistics(store) && (
         <StoreStatistics key={store.id} storeId={store.id} storeSlug={resolvedStoreSlug}
           visitCount={displayedVisitCount} isOwnerPreview={isOwnerPreview} />
       )}
 
-      {!library && <PremiumOffer store={store} disabled={isOwnerPreview} />}
+      {!library && !veloura && <PremiumOffer store={store} disabled={isOwnerPreview} />}
       </>}
       {!library && store?.appearance?.sections?.showFeaturedProducts !== false && <ProductCarousel products={highlights} productPath={(id) => buildStorePreviewPath(`/market/${store.slug}/product/${id}`)} bundleProductIds={bundleProductIds} bundleOffers={(offersQuery.data || []).filter(o => Number(o.type) === 1)} />}
-      {!library && !categoryGrid && <StoreOffers store={store} disabled={isOwnerPreview} />}
+      {!library && !categoryGrid && (!veloura || (offersQuery.data || []).length > 0) && <StoreOffers store={store} disabled={isOwnerPreview} />}
       {!library && <Box className="storefront-section">
         <Box className="storefront-section__head">
           <Box className="storefront-section__copy">
@@ -292,7 +294,7 @@ export default function StoreDetails() {
                   ),
                 ),
               );
-              const categoryImage = configuredCategoryImage || categoryProductImage || coverImage || "";
+              const categoryImage = configuredCategoryImage || categoryProductImage || (veloura ? "" : coverImage) || "";
 
               return (
                 <SurfaceCard
@@ -335,7 +337,7 @@ export default function StoreDetails() {
 
       {library && !alaa && store.storeStory && <Box className="page-store-details__library-story"><Typography variant="h3">عن المؤلف</Typography><Typography>{store.storeStory}</Typography></Box>}
       {!categoryGrid && <>
-      {!library && store?.appearance?.sections?.showFeaturedProducts !== false && <Box
+      {!library && (!veloura || featuredProducts.length > 0) && store?.appearance?.sections?.showFeaturedProducts !== false && <Box
         className="storefront-section page-store-details__featured"
         id="store-featured-products"
         data-scroll-section
@@ -409,7 +411,7 @@ export default function StoreDetails() {
                 : <CategoryProductSections groups={filteredGroups} scope="store-catalog"
                   storeSlug={resolvedStoreSlug} onAddToCart={store?.isCatalog ? undefined : handleAddToCart}
                   addingProductId={addToCartUi.activeKey} disableCartActions={isOwnerPreview} linkSearch={previewSearch} />}
-            </> : <EmptyState title={t("لا توجد نتائج")} description={t("جرّب كلمة بحث أخرى أو ارجع إلى جميع التصنيفات.")} />}
+            </> : <EmptyState title={veloura && !products.length ? "تشكيلتنا قيد التجهيز" : t("لا توجد نتائج")} description={veloura && !products.length ? "يسعدنا مساعدتكِ في اختيار القطع والاستفسار عن المقاسات عبر واتساب." : t("جرّب كلمة بحث أخرى أو ارجع إلى جميع التصنيفات.")} />}
         </Box>
       </Box>
       </>}

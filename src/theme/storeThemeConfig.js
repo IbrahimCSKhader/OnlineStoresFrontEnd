@@ -84,6 +84,7 @@ function resolveTemplate(store) {
 }
 
 export function resolveStoreThemeConfig(store) {
+  if (normalize(store?.slug ?? store?.Slug) === "veloura-luxe") return { defaultVariant: "gold", availableVariants: ["gold"] };
   if (isAlaaStore(store)) return { defaultVariant: "deep-green", availableVariants: ["deep-green"] };
   if (normalize(store?.slug ?? store?.Slug) === JUBEH_STORE_SLUG) {
     return themeConfigs.jubeh;

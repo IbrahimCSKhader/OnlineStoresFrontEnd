@@ -52,7 +52,21 @@ it("limits the custom Alaa hero to her store and keeps other libraries unchanged
  state.template = "A";
  const { container } = show();
  expect(container.querySelector(".alaa-hero")).not.toBeNull();
+ expect(container.querySelector(".alaa-hero__copy")).toBeNull();
+ expect(container.querySelector(".alaa-promos")).toBeNull();
  expect(container.querySelector(".page-store-details--library")).toBeNull();
  expect(container.querySelector("#alaa-author")).not.toBeNull();
  expect(container.querySelector("#store-catalog")).not.toBeNull();
+});
+
+it("shows Veloura's identity and honest empty catalog without empty promotional sections", () => {
+ state.slug = "veloura-luxe";
+ state.template = "Y";
+ const { container } = show();
+ expect(screen.getByRole("heading", { name: /أناقتكِ،\s*بطريقتكِ\./ })).toBeVisible();
+ expect(screen.getByRole("link", { name: "اكتشفي التشكيلة" })).toHaveAttribute("href", "/market/veloura-luxe/products?preview=1");
+ expect(screen.getByRole("link", { name: "تواصلي معنا" })).toHaveAttribute("href", "https://wa.me/972525236633");
+ expect(screen.getByText("تشكيلتنا قيد التجهيز")).toBeVisible();
+ expect(container.querySelector(".page-store-details__featured")).toBeNull();
+ expect(container.querySelector(".alaa-hero")).toBeNull();
 });
