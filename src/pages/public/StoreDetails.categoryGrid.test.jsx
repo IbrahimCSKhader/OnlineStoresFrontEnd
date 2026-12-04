@@ -52,6 +52,14 @@ it("limits the custom Alaa hero to her store and keeps other libraries unchanged
  state.template = "A";
  const { container } = show();
  expect(container.querySelector(".alaa-hero")).not.toBeNull();
+ expect(screen.getByRole("heading", { name: "مكتبة الاء روب" })).toBeVisible();
+ expect([...container.querySelectorAll(".alaa-hero__books img")].map(image => image.getAttribute("src"))).toEqual([
+   "/store-branding/alaa-rob/if-i-left-something.png",
+   "/store-branding/alaa-rob/when-your-hand-let-me-down.png",
+   "/store-branding/alaa-rob/loved-you-in-a-life.png",
+   "/store-branding/alaa-rob/without-filter.png",
+ ]);
+ expect(container.querySelector(".alaa-hero__book--small")).not.toBeNull();
  expect(container.querySelector(".alaa-hero__copy")).toBeNull();
  expect(container.querySelector(".alaa-promos")).toBeNull();
  expect(container.querySelector(".page-store-details--library")).toBeNull();

@@ -8,24 +8,27 @@
 .store-layout--alaa .store-layout__content { max-width: 1200px; padding-inline: 20px; }
 .store-layout--alaa .storefront-page { padding-top: 20px; }
 .store-layout--alaa .page-store-details--alaa { padding-top: 0; gap: 26px; }
-.alaa-hero { position: relative; isolation: isolate; color: white; padding: 18px 28px 36px; border-radius: 0 0 32px 32px; background: linear-gradient(145deg,#042b20 0%,#0d4c35 52%,#326a3e 100%); }
+.alaa-hero { position: relative; isolation: isolate; color: white; padding: 20px 28px 36px; border-radius: 0 0 32px 32px; background: linear-gradient(145deg,#042b20 0%,#0d4c35 52%,#326a3e 100%); }
 .alaa-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; overflow: hidden; background: repeating-radial-gradient(ellipse at 110% 115%,transparent 0 85px,#8ec5430c 86px 155px,transparent 156px 235px); }
 .alaa-hero__top { display:flex; align-items:center; justify-content:space-between; }
-.alaa-hero__logo { width:64px; height:64px; object-fit:contain; border-radius:8px; }
+.alaa-hero__logo { width:64px; height:64px; object-fit:contain; border-radius:10px; background:#fff; }
 .alaa-hero__tools { display:flex; gap:8px; }
 .alaa-hero__tools a { display:grid; place-items:center; width:38px; height:38px; border:1px solid #ffffff38; border-radius:12px; color:#fff; background:#ffffff06; }
 .alaa-hero__tools svg { font-size:20px; }
-.alaa-hero__content { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; padding-block:40px 15px; }
+.alaa-hero__content { text-align:right; margin:38px 0 28px; }
 .alaa-hero__intro { font-size:22px; font-weight:600; margin:0; }
 .alaa-hero h1 { font-size:42px; line-height:1.4; margin:0 0 14px; font-weight:900; }
 .alaa-hero h1 span { color:#94c83f; }
 .alaa-hero__description { color:#b2c9b8; font-size:14px; line-height:1.9; margin:0; }
+.alaa-hero__releases { max-width:700px; margin-inline:auto; }
 .alaa-hero__releases h2 { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; margin:0 0 18px; }
 .alaa-hero__releases h2::after { content:""; flex:1; border-top:1px solid #ffffff28; }
 .alaa-hero__releases h2 span { background:#efbd08; color:#1f2615; border-radius:5px; padding:3px 6px; font-size:9px; }
-.alaa-hero__books { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:end; }
-.alaa-hero__books a { min-width:0; }
-.alaa-hero__books img { display:block; width:100%; aspect-ratio:2/3; object-fit:contain; border-radius:5px; }
+.alaa-hero__books { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+.alaa-hero__book { display:block; min-width:0; height:180px; }
+.alaa-hero__book img { display:block; width:100%; height:100%; object-fit:cover; border-radius:5px; }
+.alaa-hero__book--small { height:126px; }
+.alaa-hero__book--small img { object-fit:contain; border-radius:0; }
 .alaa-hero__down { position:absolute; bottom:-25px; right:calc(50% - 43px); width:86px; height:26px; display:grid; place-items:center; background:#1b6245; color:#fff; border-radius:0 0 20px 20px; }
 .alaa-hero__down svg { width:19px; }
 .alaa-promos { display:flex; gap:14px; overflow-x:auto; padding:24px 0 4px; margin-top:20px; border-top:1px dashed #d9dace; scroll-snap-type:x mandatory; }
@@ -71,14 +74,16 @@
 @media(max-width:600px) {
  .store-layout--alaa .store-layout__content { padding-inline:12px; }
  .store-layout--alaa.store-layout .storefront-page .storefront-products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
- .alaa-hero { margin-inline:-12px; padding:14px 13px 30px; border-radius:0 0 24px 24px; }
+ .alaa-hero { margin-inline:-12px; min-height:418px; padding:16px 10px 29px; border-radius:0 0 21px 21px; box-sizing:border-box; }
  .alaa-hero__logo { width:52px; height:52px; }
- .alaa-hero__content { grid-template-columns:1fr; gap:26px; padding-block:40px 0; }
- .alaa-hero__intro { font-size:18px; }
- .alaa-hero h1 { font-size:30px; }
- .alaa-hero__description { font-size:12px; }
+ .alaa-hero__content { margin:37px 0 25px; }
+ .alaa-hero__intro { font-size:18px; line-height:1.4; }
+ .alaa-hero h1 { font-size:30px; line-height:1.4; margin:0 0 17px; }
+ .alaa-hero__description { font-size:11px; line-height:1.8; }
+ .alaa-hero__releases h2 { margin-bottom:18px; }
  .alaa-hero__books { gap:10px; }
- .alaa-hero__books img { max-height:135px; }
+ .alaa-hero__book { height:115px; }
+ .alaa-hero__book--small { height:80px; }
  .alaa-promo { flex-basis:85%; padding:20px; }
  .store-layout--alaa .page-store-details__catalog .storefront-section__head { flex-direction:column; align-items:stretch; }
  .store-layout--alaa .page-store-details__catalog-toolbar, .store-layout--alaa .page-store-details__search { width:100%; }
@@ -109,10 +114,7 @@
 .alaa-book-details dd { margin:0; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
 .alaa-book-details > a { display:inline-block; margin-top:14px; font-size:11px; color:#62765e; text-decoration:underline; }
 
-/* Compact opening and identical cover frames on every catalog route. */
-.alaa-hero { padding-block:30px; }
-.alaa-hero__releases { max-width:600px; margin-inline:auto; }
-.alaa-hero__books img { max-height:180px; }
+/* Identical cover frames on every catalog route. */
 .store-layout--alaa.store-layout .storefront-page .product-card__media {
   aspect-ratio:auto; height:200px; min-height:200px; max-height:200px;
   display:flex; align-items:center; justify-content:center; padding:18px 24px;
@@ -123,8 +125,7 @@
 }
 .store-layout--alaa.store-layout .storefront-page .product-card__title { min-height:3em; }
 @media(max-width:600px) {
-  .alaa-hero { padding:28px 13px; margin-bottom:16px; }
-  .alaa-hero__books img { max-height:115px; }
+  .alaa-hero { margin-bottom:16px; }
   .store-layout--alaa.store-layout .storefront-page .product-card__media {
     height:184px; min-height:184px; max-height:184px; padding:18px 22px;
   }
