@@ -52,7 +52,7 @@ import {
   normalizeProductDto,
   normalizeProductList,
 } from "../../utils/products.js";
-import { buildStorefrontPath } from "../../utils/customDomain.js";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import { buildWhatsAppLink } from "../../utils/whatsapp.js";
 import { isProductCatalogRoute } from "../../utils/scrollRestoration.js";
 import useStoreBranding from "../../theme/useStoreBranding.js";
@@ -295,7 +295,7 @@ export default function ProductDetails() {
       return "";
     }
 
-    const pathname = buildStorefrontPath(store.slug, `/product/${product.id}`);
+    const pathname = buildShareableStorefrontPath(store.slug, product.id);
     return typeof window === "undefined"
       ? pathname
       : new URL(pathname, window.location.origin).toString();

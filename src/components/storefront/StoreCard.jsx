@@ -6,6 +6,7 @@ import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import SurfaceCard from "../common/cards/SurfaceCard.jsx";
 import { resolveStoreLogoUrl, resolveStoreCoverUrl } from "../../utils/assetUrl.js";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import "./StoreCard.css";
 
 export default function StoreCard({ store }) {
@@ -17,7 +18,7 @@ export default function StoreCard({ store }) {
     <SurfaceCard
       interactive
       component={RouterLink}
-      to={store.slug ? `/market/${store.slug}` : "/market"}
+      to={buildShareableStorefrontPath(store.slug)}
       className={`store-card${isActive ? "" : " store-card--disabled"}`}
     >
       <Box className="store-card__media">

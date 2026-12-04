@@ -1,6 +1,7 @@
 ﻿import { useDeferredValue, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link as RouterLink, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -586,7 +587,7 @@ export default function StoreDetails() {
 
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                   {store.slug && store.isActive !== false && (
-                    <Button component={RouterLink} to={`/market/${store.slug}`} target="_blank" rel="noopener noreferrer" variant="outlined">فتح المتجر على موجة</Button>
+                    <Button component={RouterLink} to={buildShareableStorefrontPath(store.slug)} target="_blank" rel="noopener noreferrer" variant="outlined">فتح المتجر على موجة</Button>
                   )}
                   <AppButton
                     variant="outlined"

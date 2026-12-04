@@ -13,6 +13,7 @@ import OrderPrintCount from "../../components/order/OrderPrintCount.jsx";
 import OrderProductImage from "../../components/order/OrderProductImage.jsx";
 import OrderProductPreviews from "../../components/order/OrderProductPreviews.jsx";
 import { Link as RouterLink, Navigate, useNavigate, useParams } from "react-router-dom";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -1564,7 +1565,7 @@ export default function OwnerDashboard({ initialTab = "overview", managedStore, 
       return "";
     }
 
-    const pathname = `/market/${store.slug}/product/${product.id}`;
+    const pathname = buildShareableStorefrontPath(store.slug, product.id);
     return typeof window === "undefined"
       ? pathname
       : new URL(pathname, window.location.origin).toString();

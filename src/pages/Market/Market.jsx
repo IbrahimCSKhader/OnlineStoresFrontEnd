@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, Navigate, useSearchParams } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -13,6 +13,7 @@ import { normalizeListResponse } from "../../utils/collections.js";
 import "./Market.css";
 
 export default function Market() {
+  const [searchParams] = useSearchParams();
   const [searchText, setSearchText] = useState("");
   const deferredSearchText = useDeferredValue(searchText);
   const storesQuery = useStores(undefined, { refetchOnWindowFocus: false });
@@ -34,6 +35,15 @@ export default function Market() {
         .some((value) => String(value).toLowerCase().includes(keyword)),
     );
   }, [deferredSearchText, stores]);
+
+  const sharedStore = searchParams.get("store") || "";
+  const sharedProduct = searchParams.get("product") || "";
+  if (/^[\p{L}\p{N}_-]+$/u.test(sharedStore)) {
+    const productPath = /^[0-9a-f-]{36}$/i.test(sharedProduct)
+      ? `/product/${sharedProduct}`
+      : "";
+    return <Navigate to={`/market/${encodeURIComponent(sharedStore)}${productPath}`} replace />;
+  }
 
   return (
     <Box className="storefront-page page-market">

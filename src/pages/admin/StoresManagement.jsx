@@ -15,6 +15,7 @@ import useDeleteStore from "../../hooks/stores/useDeleteStore.js";
 import useStores from "../../hooks/stores/useStores.js";
 import { normalizeListResponse } from "../../utils/collections.js";
 import { resolveAssetUrl, resolveStoreCoverUrl } from "../../utils/assetUrl.js";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import CreateStore from "./CreateStore.jsx";
 import "./StoresManagement.css";
 
@@ -90,7 +91,7 @@ function AdminStoreCard({ store, onDelete, deleting, deleteDisabled }) {
         <Box className="admin-store-card__actions">
           <Button
             component={RouterLink}
-            to={canOpenStore ? `/market/${store.slug}` : "/market"}
+            to={buildShareableStorefrontPath(canOpenStore ? store.slug : "")}
             variant="outlined"
             size="small"
             disabled={!canOpenStore}

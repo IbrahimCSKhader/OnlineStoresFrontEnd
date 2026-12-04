@@ -27,6 +27,7 @@ import ThemeTemplateOption from "../../components/common/ThemeTemplateOption.jsx
 import { STORE_THEME_TEMPLATES } from "../../constants/storeThemeTemplates.js";
 import { STOREFRONT_LANGUAGE_OPTIONS } from "../../i18n/storefrontLanguages.js";
 import extractApiError from "../../utils/extractApiError.js";
+import { buildShareableStorefrontPath } from "../../utils/customDomain.js";
 import { trackCompleteRegistration } from "../../utils/metaPixel.js";
 import "./StoreRegister.css";
 
@@ -216,7 +217,7 @@ function buildStoreLink(slug) {
     ? window.location.origin
     : "https://mawja.site";
 
-  return `${origin.replace(/\/$/g, "")}/market/${encodeURIComponent(slug)}`;
+  return `${origin.replace(/\/$/g, "")}${buildShareableStorefrontPath(slug)}`;
 }
 
 export default function StoreRegister() {

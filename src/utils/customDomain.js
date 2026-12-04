@@ -97,6 +97,19 @@ export function buildStorefrontPath(slug = "", path = "") {
   return normalizedSlug ? `/market/${normalizedSlug}${normalizedPath}` : normalizedPath || "/";
 }
 
+// /market is always published. A newly created store may not have its
+// build-time /market/:slug preview yet, so shared links enter through it.
+export function buildShareableStorefrontPath(slug, productId = "") {
+  const normalizedSlug = String(slug || "").trim();
+  if (!normalizedSlug) return "/market";
+  if (isCustomDomainStorefront()) {
+    return productId ? `/product/${encodeURIComponent(productId)}` : "/";
+  }
+  const params = new URLSearchParams({ store: normalizedSlug });
+  if (productId) params.set("product", String(productId));
+  return `/market?${params}`;
+}
+
 export function normalizeStorefrontPath(pathname = "") {
   const rawPath = String(pathname || "").trim() || "/";
 
