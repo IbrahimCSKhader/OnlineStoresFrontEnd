@@ -8,6 +8,7 @@ export default function VelouraHero({ store, buildPath }) {
     <div className="veloura-intro__note">تفاصيل تُشبهك، وأناقة تُرافقك</div>
     <div className="veloura-intro__cover">
       <img src="/store-branding/veloura/cover.png" alt="VELOURA Luxe — Online Fashion" fetchPriority="high" />
+      <span className="veloura-intro__byline" lang="en" dir="ltr">by afaf</span>
     </div>
     <div className="veloura-intro__editorial">
       <div className="veloura-intro__copy">
