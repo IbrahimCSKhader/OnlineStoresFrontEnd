@@ -47,6 +47,7 @@ import "./StoreDetails.css";
 import { isAlaaStore } from "../../theme/alaaTheme.js";
 import VelouraHero from "../../components/storefront/VelouraHero.jsx";
 import AlaaHero from "../../components/storefront/AlaaHero.jsx";
+import StoreImageGallery from "../../components/storefront/StoreImageGallery.jsx";
 
 const CATALOG_PAGE_SIZE = 12;
 const initialView = { searchText: "", selectedCategoryId: "all" };
@@ -263,6 +264,8 @@ export default function StoreDetails() {
         {coverImage && <img className="page-store-details__hero-media" src={coverImage} alt="" decoding="async" />}
       </SurfaceCard>}
 
+      <StoreImageGallery store={store} language={language} />
+
       {!categoryGrid && <>
       {!library && !veloura && store.isActive !== false && showStoreStatistics(store) && (
         <StoreStatistics key={store.id} storeId={store.id} storeSlug={resolvedStoreSlug}
@@ -271,7 +274,7 @@ export default function StoreDetails() {
 
       {!library && !veloura && <PremiumOffer store={store} disabled={isOwnerPreview} />}
       </>}
-      {!library && store?.appearance?.sections?.showFeaturedProducts !== false && <ProductCarousel products={highlights} productPath={(id) => buildStorePreviewPath(`/market/${store.slug}/product/${id}`)} bundleProductIds={bundleProductIds} bundleOffers={(offersQuery.data || []).filter(o => Number(o.type) === 1)} />}
+      {!library && store?.appearance?.sections?.showFeaturedProducts !== false && <ProductCarousel products={highlights} productPath={(id) => buildStorePreviewPath(`/market/${store.slug}/product/${id}`)} bundleProductIds={bundleProductIds} bundleOffers={(offersQuery.data || []).filter(o => Number(o.type) === 1)} titleKey={store.slug === "bilsan-design" ? "الأكثر طلبا" : "مختارات المتجر"} />}
       {!library && !categoryGrid && (!veloura || (offersQuery.data || []).length > 0) && <StoreOffers store={store} disabled={isOwnerPreview} />}
       {!library && <Box className="storefront-section">
         <Box className="storefront-section__head">

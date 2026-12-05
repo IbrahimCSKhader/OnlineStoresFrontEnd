@@ -104,6 +104,7 @@ export const storefrontTextRows = [
   ["كلفة التوصيل: {0}", "Delivery cost: {0}", "עלות משלוח: {0}"],
 
   ["مختارات المتجر", "Store highlights", "נבחרי החנות"],
+  ["الأكثر طلبا", "Most popular", "הנמכרים ביותר"],
   ["تشغيل الحركة", "Play animation", "הפעלת תנועה"],
   ["إيقاف الحركة", "Pause animation", "השהיית תנועה"],
   ["هذه معاينة كتاجر. أزرار السلة والشراء معطلة هنا لعرض الواجهة فقط.", "This is a merchant preview. Cart and purchase actions are disabled.", "זוהי תצוגה מקדימה לסוחר. פעולות העגלה והרכישה מושבתות."],

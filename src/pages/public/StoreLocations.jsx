@@ -12,6 +12,7 @@ import useOwnerStorePreview from "../../hooks/stores/useOwnerStorePreview.js";
 import useStoreBranding from "../../theme/useStoreBranding.js";
 import { normalizeEntityResponse } from "../../utils/collections.js";
 import { buildStorefrontPath } from "../../utils/customDomain.js";
+import storeLocationsLabel from "../../utils/storeLocationsLabel.js";
 
 export default function StoreLocations() {
  const { slug } = useParams();
@@ -26,7 +27,7 @@ export default function StoreLocations() {
  const branches = store.appearance.sections.locations || [];
  return <Box className="storefront-page" sx={{display:"grid",gap:3}}>
   <SurfaceCard variant="hero">
-   <Typography component="h1" variant="h2">{{A:"المواقع",E:"Locations",I:"סניפים"}[language] || "المواقع"}</Typography>
+   <Typography component="h1" variant="h2">{storeLocationsLabel(store.slug || slug, language)}</Typography>
    <Typography variant="h5" sx={{mt:2}}>{store.name}</Typography>
    <Typography sx={{mt:2}}>يسعدنا استقبالكم في فروعنا</Typography>
   </SurfaceCard>

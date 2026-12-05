@@ -1,4 +1,5 @@
 import { isAlaaStore } from "../../theme/alaaTheme.js";
+import storeLocationsLabel from "../../utils/storeLocationsLabel.js";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { useMemo, useState } from "react";
 import { NavLink, matchPath, useLocation, useNavigate } from "react-router-dom";
@@ -68,13 +69,14 @@ import {
 import "./Navbar.css";
 import "./AppNavbar.css";
 
-function buildNavItems(activeStoreSlug, copy, offersLabel, locationsLabel) {
+function buildNavItems(activeStoreSlug, copy, offersLabel, locationsLabel, policiesLabel) {
   if (activeStoreSlug) {
     return [
       { to: buildStorefrontPath(activeStoreSlug), label: copy.home, exact: true },
       { to: buildStorefrontPath(activeStoreSlug, "/products"), label: copy.products },
       ...(offersLabel ? [{ to: buildStorefrontPath(activeStoreSlug, "/offers"), label: offersLabel }] : []),
       ...(locationsLabel ? [{ to: buildStorefrontPath(activeStoreSlug, "/locations"), label: locationsLabel }] : []),
+      ...(policiesLabel ? [{ to: buildStorefrontPath(activeStoreSlug, "/policies"), label: policiesLabel }] : []),
       { to: buildStorefrontPath(activeStoreSlug, "/about"), label: copy.about },
       { to: buildStorefrontPath(activeStoreSlug, "/contact"), label: copy.contact },
     ];
@@ -320,7 +322,7 @@ export default function Navbar({ appNavbar = false }) {
     currentBrandStore?.name ||
     (isScopedOwnerDashboard ? resolvedBrandName : fallbackBrandName);
   const navItems = useMemo(
-    () => (isScopedOwnerDashboard ? [] : buildNavItems(activeStoreSlug, copy, hasStoreOffers ? t("العروض") : null, activeStore?.appearance?.sections?.showLocations === true ? ({A:"المواقع",E:"Locations",I:"סניפים"}[language] || "المواقع") : null)),
+    () => (isScopedOwnerDashboard ? [] : buildNavItems(activeStoreSlug, copy, hasStoreOffers ? t("العروض") : null, activeStore?.appearance?.sections?.showLocations === true ? storeLocationsLabel(activeStore?.slug || activeStoreSlug, language) : null, activeStore?.appearance?.sections?.policies?.enabled ? ({A:"سياسات المتجر",E:"Store policies",I:"מדיניות החנות"}[language]) : null)),
     [activeStoreSlug, copy, isScopedOwnerDashboard, hasStoreOffers, t, activeStore, language],
   );
   const shouldHideThemeToggle = false;

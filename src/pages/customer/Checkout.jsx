@@ -331,7 +331,11 @@ function CheckoutPage() {
   const cart = normalizeCartResponse(cartQuery.data);
   const deliveryLocations = store?.deliveryLocations || [];
   const selectedDeliveryLocation = deliveryLocations.find((location) => location.id === form.deliveryLocationId);
-  const deliveryCost = Number(selectedDeliveryLocation?.cost || 0);
+  const deliveryRule = store?.appearance?.sections?.deliveryDiscount;
+  const baseDeliveryCost = Number(selectedDeliveryLocation?.cost || 0);
+  const deliveryCost = deliveryRule?.enabled && Number(cart.totalAmount) >= Number(deliveryRule.minimumOrder)
+    ? Math.round(baseDeliveryCost * (1 - Number(deliveryRule.percentage) / 100) * 100) / 100
+    : baseDeliveryCost;
   const activeStoreCustomer = storefrontSession.hasScopedStorefrontSession
     ? storeCustomer || storefrontSession.storefrontCustomer
     : null;

@@ -12,6 +12,7 @@ import {
 } from "./utils/customDomain.js";
 import lazyWithRetry from "./utils/lazyWithRetry.js";
 const StoreLocations = lazyWithRetry(() => import("./pages/public/StoreLocations.jsx"));
+const StorePolicies = lazyWithRetry(() => import("./pages/public/StorePolicies.jsx"));
 const Home = lazyWithRetry(() => import("./pages/Home/Home.jsx"), "home");
 const About = lazyWithRetry(() => import("./pages/About/About.jsx"), "about");
 const Market = lazyWithRetry(
@@ -261,6 +262,7 @@ const router = createBrowserRouter([
             ),
           },
           { path: "locations", element: <DomainAwareElement platform={withRouteSuspense(<Market />)} storefront={withRouteSuspense(<StoreLocations />)} /> },
+          { path: "policies", element: <DomainAwareElement platform={withRouteSuspense(<Market />)} storefront={withRouteSuspense(<StorePolicies />)} /> },
           { path: "market", element: withRouteSuspense(<Market />) },
           {
             path: "contact",
@@ -408,6 +410,7 @@ const router = createBrowserRouter([
           { path: "products", element: withRouteSuspense(<ProductsPage />) },
           { path: "about", element: withRouteSuspense(<StoreAbout />) },
           { path: "locations", element: withRouteSuspense(<StoreLocations />) },
+          { path: "policies", element: withRouteSuspense(<StorePolicies />) },
           { path: "contact", element: withRouteSuspense(<StoreContact />) },
           {
             path: "category/:categoryId",

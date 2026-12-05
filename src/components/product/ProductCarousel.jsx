@@ -13,7 +13,7 @@ import { resolveAssetUrl } from "../../utils/assetUrl.js";
 import formatCurrency from "../../utils/formatCurrency.js";
 import "./ProductCarousel.css";
 
-export default function ProductCarousel({ products, productPath, bundleProductIds = [], bundleOffers = [] }) {
+export default function ProductCarousel({ products, productPath, bundleProductIds = [], bundleOffers = [], titleKey = "مختارات المتجر" }) {
   const bundleProducts = new Set(bundleProductIds);
   const { t, dir, locale } = useStorefrontLanguage();
   const [paused, setPaused] = useState(false);
@@ -35,9 +35,9 @@ export default function ProductCarousel({ products, productPath, bundleProductId
   }, [products.length]);
   if (!products.length) return null;
   const label = paused ? t("تشغيل الحركة") : t("إيقاف الحركة");
-  return <section className="product-carousel" aria-label={t("مختارات المتجر")}>
+  return <section className="product-carousel" aria-label={t(titleKey)}>
     <header className="product-carousel__header">
-      <h2>{t("مختارات المتجر")}</h2>
+      <h2>{t(titleKey)}</h2>
       {products.length > 1 && <Tooltip title={label}><IconButton aria-label={label} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <PlayArrowRounded /> : <PauseRounded />}</IconButton></Tooltip>}
     </header>
     <div ref={viewport} className="product-carousel__viewport" dir="ltr">
