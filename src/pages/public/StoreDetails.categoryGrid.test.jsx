@@ -2,12 +2,12 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import StoreDetails from "./StoreDetails.jsx";
-const state = vi.hoisted(() => ({ template: "C", slug: "demo", categories: Array.from({ length: 13 }, (_, i) => ({ id: `brand-${i}`, name: `Brand ${i}`, imageUrl: `/brand-${i}.jpg` })) }));
+const state = vi.hoisted(() => ({ template: "C", slug: "demo", products: [], categories: Array.from({ length: 13 }, (_, i) => ({ id: `brand-${i}`, name: `Brand ${i}`, imageUrl: `/brand-${i}.jpg` })) }));
 vi.mock("../../hooks/stores/useStoreBySlug.js", () => ({ default: () => ({ data: { id: "s", slug: state.slug, name: "Demo", description: "Author books", storeStory: "Author story", themeTemplate: state.template } }) }));
 vi.mock("../../hooks/stores/useOwnerStorePreview.js", () => ({ default: () => ({ isOwnerPreview: true, previewSearch: "?preview=1", buildStorePreviewPath: x => `${x}?preview=1` }) }));
 vi.mock("../../hooks/storefront/useStorefrontLanguage.js", () => ({ default: () => ({ t: x => x, language: "A" }) }));
 vi.mock("../../hooks/categories/useCategories.js", () => ({ default: () => ({ data: state.categories }) }));
-vi.mock("../../hooks/products/useStorefrontCatalogProducts.js", () => ({ default: () => ({ data: [] }) }));
+vi.mock("../../hooks/products/useStorefrontCatalogProducts.js", () => ({ default: () => ({ data: state.products }) }));
 vi.mock("../../hooks/products/useFeaturedProducts.js", () => ({ default: () => ({ data: [] }) }));
 vi.mock("../../hooks/products/useHighlightProducts.js", () => ({ default: () => ({ data: [] }) }));
 vi.mock("../../hooks/offers/useOffers.js", () => ({ default: () => ({ data: [] }) }));
@@ -16,7 +16,7 @@ vi.mock("../../components/store/StoreStatistics.jsx", () => ({ default: () => nu
 vi.mock("../../components/offers/PremiumOffer.jsx", () => ({ default: () => null }));
 vi.mock("../../components/offers/StoreOffers.jsx", () => ({ default: () => null }));
 vi.mock("../../theme/useStoreBranding.js", () => ({ default: () => {} }));
-afterEach(() => { cleanup(); state.slug = "demo"; });
+afterEach(() => { cleanup(); state.slug = "demo"; state.products = []; });
 const show = () => render(<MemoryRouter initialEntries={["/market/demo"]}><Routes>
   <Route path="/market/:slug" element={<StoreDetails />} />
   <Route path="/market/:slug/category/:categoryId" element={<p>Category products</p>} />
@@ -50,6 +50,7 @@ it("renders the library layout from the saved template while keeping the catalog
 it("limits the custom Alaa hero to her store and keeps other libraries unchanged", () => {
  state.slug = "alaa-rob";
  state.template = "A";
+ state.products = [{ id: "65142967-ef8f-4799-a391-50d36cd1f216", name: "لا سلطة لي على قلبي", thumbnailUrl: "https://example.com/book.jpg", status: 1 }];
  const { container } = show();
  expect(container.querySelector(".alaa-hero")).not.toBeNull();
  expect(screen.getByRole("heading", { name: "مكتبة الاء روب" })).toBeVisible();
@@ -57,8 +58,9 @@ it("limits the custom Alaa hero to her store and keeps other libraries unchanged
    "/store-branding/alaa-rob/if-i-left-something.png",
    "/store-branding/alaa-rob/when-your-hand-let-me-down.png",
    "/store-branding/alaa-rob/loved-you-in-a-life.png",
-   "/store-branding/alaa-rob/without-filter.png",
+   "https://example.com/book.jpg",
  ]);
+ expect(screen.getByRole("link", { name: "لا سلطة لي على قلبي" })).toHaveAttribute("href", "/market/alaa-rob/product/65142967-ef8f-4799-a391-50d36cd1f216?preview=1");
  expect(container.querySelector(".alaa-hero__book--small")).not.toBeNull();
  expect(container.querySelector(".alaa-hero__copy")).toBeNull();
  expect(container.querySelector(".alaa-promos")).toBeNull();
