@@ -39,6 +39,7 @@ export default function StoreContact() {
   }
 
   const resolvedStoreSlug = store.slug || slug || "";
+  const isNoorStore = resolvedStoreSlug.toLowerCase() === "noor-home";
   const contactEntries = getStoreContactEntries(store);
   const instagramContact = contactEntries.find((entry) => entry.platform === "Instagram");
 
@@ -56,6 +57,8 @@ export default function StoreContact() {
 
           <Stack direction="row" spacing={1.25} useFlexGap flexWrap="wrap">
             {instagramContact?.url && <AppButton href={buildInstagramMessageUrl(instagramContact.username)} target="_blank" rel="noopener noreferrer" variant="contained">{t("راسلنا عبر إنستغرام")}</AppButton>}
+            {isNoorStore && <AppButton href="mailto:noor@gmail.com" variant="outlined">noor@gmail.com</AppButton>}
+            {isNoorStore && <AppButton href="tel:+972524177609" variant="outlined" dir="ltr">+972 52-417-7609</AppButton>}
             <AppButton
               component={RouterLink}
               to={buildStorePreviewPath(`/market/${resolvedStoreSlug}`)}
