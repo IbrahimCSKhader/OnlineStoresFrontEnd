@@ -343,7 +343,7 @@ export default function StoreDetails() {
 
       {library && !alaa && store.storeStory && <Box className="page-store-details__library-story"><Typography variant="h3">عن المؤلف</Typography><Typography>{store.storeStory}</Typography></Box>}
       {!categoryGrid && <>
-      {!library && (!veloura || featuredProducts.length > 0) && store?.appearance?.sections?.showFeaturedProducts !== false && <Box
+      {!library && (!veloura || featuredProducts.length > 0) && (!bilsan || featuredProducts.length > 0) && store?.appearance?.sections?.showFeaturedProducts !== false && <Box
         className="storefront-section page-store-details__featured"
         id="store-featured-products"
         data-scroll-section
