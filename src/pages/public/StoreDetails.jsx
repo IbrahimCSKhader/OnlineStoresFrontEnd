@@ -229,12 +229,13 @@ export default function StoreDetails() {
   }
 
   const resolvedStoreSlug = store.slug || slug;
+  const bilsan = resolvedStoreSlug.toLowerCase() === "bilsan-design";
   const logoCover = resolvedStoreSlug.toLowerCase() === JUBEH_STORE_SLUG;
   const coverImage = logoCover || store?.appearance?.sections?.showCover === false ? "" : resolveStoreCoverUrl(store);
   const logoImage = resolveStoreLogoUrl(store, { wordmark: logoCover });
 
   return (
-    <Box className={`storefront-page page-store-details${categoryGrid ? " page-store-details--category-grid" : ""}${alaa ? " page-store-details--alaa" : library ? " page-store-details--library" : ""}`}>
+    <Box className={`storefront-page page-store-details${bilsan ? " page-store-details--bilsan" : ""}${categoryGrid ? " page-store-details--category-grid" : ""}${alaa ? " page-store-details--alaa" : library ? " page-store-details--library" : ""}`}>
       <AppFeedbackSnackbar toast={{ open: addToCartMutation.isError, severity: "error",
         message: extractApiError(addToCartMutation.error, t("تعذر إضافة المنتج إلى السلة.")) }}
         onClose={() => addToCartMutation.reset?.()} />
@@ -247,17 +248,19 @@ export default function StoreDetails() {
       ) : null}
 
       {alaa ? <AlaaHero store={store} products={products.filter(isProductActive)} buildPath={buildStorePreviewPath} /> : veloura ? <VelouraHero store={store} buildPath={buildStorePreviewPath} /> : <SurfaceCard variant="hero" className={logoCover ? "page-store-details__hero page-store-details__hero--logo" : "page-store-details__hero"}>
+        {bilsan && <div className="page-store-details__bilsan-announcement">تفاصيل جميلة لكل زاوية في بيتك</div>}
         <Box className="page-store-details__brand-row">
-          {logoImage ? (
+          {!bilsan && (logoImage ? (
             <img src={logoImage} alt="" className="storefront-logo" decoding="async" />
           ) : (
             <Box className="storefront-logo storefront-logo--empty" aria-hidden>
               {store.name?.[0] || t("م")}
             </Box>
-          )}
+          ))}
           <Box className="page-store-details__brand-copy">
             {library && <span className="page-store-details__library-kicker">مكتبة المؤلف</span>}
             <Typography variant="h1" className="page-store-details__title">{store.name}</Typography>
+            {bilsan && <Typography className="page-store-details__bilsan-subtitle">أدوات منزلية ولمسات تضيف جمالًا لكل يوم</Typography>}
             {library && store.description && <Typography className="page-store-details__library-description">{store.description}</Typography>}
           </Box>
         </Box>

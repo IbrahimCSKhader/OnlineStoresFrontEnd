@@ -4,6 +4,13 @@ const ASSET_BASE_URL = import.meta.env.VITE_ASSET_BASE_URL || API_BASE_URL;
 export function resolveAssetUrl(path) {
   if (!path) return "";
 
+  // Bilsan's bundled storefront images live on the frontend host.
+  if (path.startsWith("/wwwroot/store-branding/bilsan/")) {
+    return path.replace("/wwwroot/store-branding/bilsan/", "/store-branding/bilsan/");
+  }
+  if (path.startsWith("/store-branding/bilsan/")) return path;
+  if (path.startsWith("/store-branding/noor/")) return path;
+
   try {
     return new URL(path, ASSET_BASE_URL).toString();
   } catch {

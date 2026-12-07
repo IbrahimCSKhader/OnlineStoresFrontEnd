@@ -931,7 +931,8 @@ export default function Navbar({ appNavbar = false }) {
         </IconButton>
       </Box>
     ) : (
-    <AppBar position="sticky" component="header" className="store-navbar">
+    <AppBar position="sticky" component="header" className={activeStoreSlug?.toLowerCase() === "bilsan-design" ? "store-navbar store-navbar--bilsan" : "store-navbar"}>
+      {activeStoreSlug?.toLowerCase() === "bilsan-design" && <div className="store-navbar__bilsan-ribbon">بيت أجمل يبدأ من التفاصيل</div>}
       <Toolbar className="store-navbar__toolbar" disableGutters>
         <Box component={NavLink} to={brandHref} className="store-navbar__brand">
           {renderBrandVisual()}
