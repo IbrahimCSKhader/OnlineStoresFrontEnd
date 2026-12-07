@@ -44,8 +44,8 @@
   color: #3f302c;
 }
 
-.store-navbar--bilsan .store-navbar__link--active,
-.store-navbar--bilsan .MuiButton-containedPrimary {
+.store-layout .store-navbar.store-navbar--bilsan .store-navbar__link--active,
+.store-layout .store-navbar.store-navbar--bilsan .MuiButton-containedPrimary {
   color: #ffffff !important;
 }
 
