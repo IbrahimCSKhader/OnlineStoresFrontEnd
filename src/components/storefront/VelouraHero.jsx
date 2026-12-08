@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { buildStorefrontPath } from "../../utils/customDomain.js";
+import { resolveStoreCoverUrl } from "../../utils/assetUrl.js";
 
 export default function VelouraHero({ store, buildPath }) {
   const productsPath = buildPath(buildStorefrontPath(store.slug, "/products"));
@@ -7,8 +8,7 @@ export default function VelouraHero({ store, buildPath }) {
   return <section className="veloura-intro" aria-label="VELOURA Luxe">
     <div className="veloura-intro__note">تفاصيل تُشبهك، وأناقة تُرافقك</div>
     <div className="veloura-intro__cover">
-      <img src="/store-branding/veloura/cover.png" alt="VELOURA Luxe — Online Fashion" fetchPriority="high" />
-      <span className="veloura-intro__byline" lang="en" dir="ltr">by afaf</span>
+      <img src={resolveStoreCoverUrl(store)} alt="VELOURA Luxe — Online Fashion by afaf" fetchPriority="high" />
     </div>
     <div className="veloura-intro__editorial">
       <div className="veloura-intro__copy">

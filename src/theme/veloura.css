@@ -9,16 +9,8 @@
 .store-layout--veloura .page-store-details { padding-top:18px; gap:44px; }
 .veloura-intro { overflow:hidden; border:1px solid #e8dfd3; background:#fff; border-radius:6px; }
 .veloura-intro__note { background:#322b24; color:#f6e9d6; text-align:center; padding:10px 16px; font-size:14px; letter-spacing:.03em; }
-.veloura-intro__cover { position:relative; background:#f5eee9; }
+.veloura-intro__cover { background:#f5eee9; }
 .veloura-intro__cover img { display:block; width:100%; height:auto; aspect-ratio:3/1; object-fit:cover; }
-.veloura-intro__byline {
- position:absolute;
- right:clamp(12px,3vw,40px);
- bottom:clamp(6px,1.6vw,22px);
- color:#65441f;
- font:italic 500 clamp(18px,3vw,42px)/1.15 "Palatino Linotype", "Book Antiqua", Georgia, serif;
- text-shadow:0 1px 5px #fffdfa;
-}
 .veloura-intro__editorial { display:grid; grid-template-columns:1.35fr 1fr; }
 .veloura-intro__copy { padding:50px 60px; }
 .veloura-kicker { display:block; color:#89642f; font-size:12px; letter-spacing:.2em; line-height:1.8; }
@@ -53,7 +45,7 @@
  .veloura-intro__copy { padding:28px 24px 32px; }
  .veloura-intro h1 { font-size:40px; }
  .veloura-intro__signature { display:none; }
- .veloura-intro__cover img { aspect-ratio:2.35/1; object-fit:contain; }
+ .veloura-intro__cover img { aspect-ratio:3/1; object-fit:contain; }
  .veloura-intro__actions a { flex:1; padding:10px 12px; }
  .veloura-kicker { letter-spacing:.12em; }
  .veloura-values { grid-template-columns:1fr; }
