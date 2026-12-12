@@ -96,6 +96,10 @@ function isStorefrontProtectedPath(pathname, method) {
 }
 
 function isPlatformProtectedStorePath(pathname, method) {
+  if (/^\/api\/store\/[^/]+\/sections-settings(?:\/images)?$/.test(pathname)) {
+    return true;
+  }
+
   if (/^\/api\/store\/[^/]+\/appearance(?:\/[^/]+){0,2}$/.test(pathname)) {
     return true;
   }

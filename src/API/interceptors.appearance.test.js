@@ -17,6 +17,9 @@ it.each([
   ["delete", "/api/Store/a/appearance"],
   ["delete", "/api/Store/a/appearance/light"],
   ["delete", "/api/Store/a/appearance/dark/primary"],
+  ["get", "/api/Store/a/sections-settings"],
+  ["put", "/api/Store/a/sections-settings"],
+  ["post", "/api/Store/a/sections-settings/images"],
 ])("uses platform authentication for %s %s", async (method, url) => {
   let captured;
   const client = setupInterceptors(axios.create({ adapter: async (config) => {
