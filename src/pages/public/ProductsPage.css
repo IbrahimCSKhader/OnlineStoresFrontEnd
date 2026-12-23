@@ -296,12 +296,12 @@ html[data-theme-template="red"] .page-products__products-grid .product-card__med
 @media (max-width: 899px) {
   .page-products__products-grid .product-card,
   .page-products__products-grid .product-card:hover {
-    --product-card-media-height: clamp(132px, 18vw, 166px);
+    --product-card-media-height: clamp(150px, 20vw, 184px);
   }
 
   .page-products__products-grid .product-card__media,
   html[data-theme-template] .page-products__products-grid .product-card__media {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 9 / 8;
   }
 
   .page-products__hero {
@@ -345,7 +345,7 @@ html[data-theme-template="red"] .page-products__products-grid .product-card__med
   }
 
   .page-products__products-grid .product-card {
-    --product-card-media-height: 120px;
+    --product-card-media-height: 140px;
     padding: 6px;
     border-radius: 12px;
   }

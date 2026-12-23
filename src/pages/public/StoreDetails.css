@@ -364,6 +364,11 @@ html[data-theme-template="blue"] .page-store-details__category-card .MuiTypograp
 }
 
 @media (max-width: 899px) {
+  .page-store-details__featured .product-card,
+  .page-store-details__catalog .product-card {
+    --product-card-media-height: clamp(158px, 22vw, 200px);
+  }
+
   .page-store-details__categories-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;

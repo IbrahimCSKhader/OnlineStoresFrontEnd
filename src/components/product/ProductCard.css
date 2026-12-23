@@ -152,7 +152,7 @@
 }
 
 @media (max-width: 899px) {
-  .product-card__media { aspect-ratio: 5 / 4; }
+  .product-card__media { aspect-ratio: 9 / 8; }
 }
 
 .product-card__image,
