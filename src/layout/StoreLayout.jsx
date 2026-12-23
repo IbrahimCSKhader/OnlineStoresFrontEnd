@@ -44,6 +44,7 @@ export default function StoreLayout() {
   const alaa = isAlaaStore(store);
   const veloura = effectiveSlug.toLowerCase() === "veloura-luxe";
   const appNavbar = Boolean(store?.id) && (alaa || useBottomNavigation || (!isSallabasket && hasAppNavbarTemplate));
+  const initialLoading = isLanguageLoading || (storeQuery.isLoading && !store);
 
   useStoreInstallManifest(effectiveSlug);
   useStoreBranding(store);
@@ -68,19 +69,15 @@ export default function StoreLayout() {
     mutations.observe(content, { childList: true, subtree: true });
     observeSections();
     return () => { observer.disconnect(); mutations.disconnect(); };
-  }, [location.pathname, store?.id]);
-
-  if (isLanguageLoading || (storeQuery.isLoading && !store)) {
-    return <Box className="store-layout" aria-busy="true" sx={{ minHeight: "60vh" }} />;
-  }
+  }, [initialLoading, location.pathname, store?.id]);
 
   return (
-    <StoreFavoritesProvider
-      storeId={store?.id}
-      storeSlug={effectiveSlug}
-      disabled={isOwnerPreview || store?.isActive === false}
-    >
-      <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}`} dir={dir} lang={locale}>
+    <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}`} dir={dir} lang={locale} aria-busy={initialLoading || undefined}>
+      {!initialLoading && <StoreFavoritesProvider
+        storeId={store?.id}
+        storeSlug={effectiveSlug}
+        disabled={isOwnerPreview || store?.isActive === false}
+      >
         <Header appNavbar={appNavbar} />
         <Box component="main" className="store-layout__content" ref={contentRef}>
           {isOwnerPreview ? (
@@ -88,14 +85,14 @@ export default function StoreLayout() {
           ) : null}
           <div key={location.pathname} className="store-layout__route"><Outlet /></div>
         </Box>
-        <StoreNavigationLoader store={store} contentRef={contentRef} />
         <Box className="store-layout__footer" id="store-footer">
           <StoreFooter store={store} slug={effectiveSlug} />
         </Box>
         {!isOwnerPreview && store?.isActive !== false && store?.enableCustomerRegistrationPrompt === true ? (
           <StoreRegistrationPrompt store={store} slug={effectiveSlug} dir={dir} lang={locale} t={t} />
         ) : null}
-      </Box>
-    </StoreFavoritesProvider>
+      </StoreFavoritesProvider>}
+      <StoreNavigationLoader store={store} contentRef={contentRef} initialLoading={initialLoading} />
+    </Box>
   );
 }

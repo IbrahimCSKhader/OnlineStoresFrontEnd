@@ -24,10 +24,10 @@
 
 .store-layout__route { animation: store-route-enter 300ms cubic-bezier(.2,.7,.2,1) both; }
 .store-layout__content .storefront-section,
-.store-layout__content [data-scroll-section] { transition: opacity 450ms ease, transform 450ms cubic-bezier(.2,.7,.2,1); }
+.store-layout__content [data-scroll-section] { transition: transform 450ms cubic-bezier(.2,.7,.2,1); }
 .store-layout__content .storefront-section:not(.store-section--revealed),
-.store-layout__content [data-scroll-section]:not(.store-section--revealed) { opacity: .65; transform: translateY(12px); }
-.store-layout__content .store-section--revealed { opacity: 1; transform: none; }
+.store-layout__content [data-scroll-section]:not(.store-section--revealed) { transform: translateY(12px); }
+.store-layout__content .store-section--revealed { transform: none; }
 
 .store-layout .app-button.MuiButton-root:not(:disabled) {
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
@@ -47,7 +47,7 @@
 }
 
 @keyframes store-route-enter {
-  from { opacity: .7; transform: translateY(8px); }
+  from { opacity: 1; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 

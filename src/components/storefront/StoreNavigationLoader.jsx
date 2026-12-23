@@ -3,13 +3,14 @@ import { useLocation } from "react-router-dom";
 import { resolveStoreLogoUrl } from "../../utils/assetUrl.js";
 import "./StoreNavigationLoader.css";
 
-export default function StoreNavigationLoader({ store, contentRef }) {
+export default function StoreNavigationLoader({ store, contentRef, initialLoading }) {
   const location = useLocation();
-  const [progress, setProgress] = useState(0);
-  const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(12);
+  const [visible, setVisible] = useState(true);
   const timers = useRef([]);
   const startedAt = useRef(0);
   const previousKey = useRef(location.key);
+  const hasCompletedInitial = useRef(false);
   const logo = resolveStoreLogoUrl(store);
 
   useEffect(() => {
@@ -39,7 +40,8 @@ export default function StoreNavigationLoader({ store, contentRef }) {
   }, []);
 
   useEffect(() => {
-    if (previousKey.current === location.key) return undefined;
+    if (initialLoading) return undefined;
+    if (previousKey.current === location.key && hasCompletedInitial.current) return undefined;
     previousKey.current = location.key;
     if (!startedAt.current) startedAt.current = Date.now();
     const updateFrame = requestAnimationFrame(() => {
@@ -53,6 +55,7 @@ export default function StoreNavigationLoader({ store, contentRef }) {
     const finishIfReady = () => {
       if (completed || content.querySelector(".app-loading-state")) return;
       completed = true;
+      hasCompletedInitial.current = true;
       const delay = Math.max(0, 360 - (Date.now() - startedAt.current));
       settleTimer = setTimeout(() => {
         setProgress(100);
@@ -73,7 +76,7 @@ export default function StoreNavigationLoader({ store, contentRef }) {
       clearTimeout(settleTimer);
       clearTimeout(progressTimer);
     };
-  }, [contentRef, location.key]);
+  }, [contentRef, initialLoading, location.key]);
 
   if (!visible) return null;
   return <div className="store-navigation-loader" role="progressbar" aria-label="جارٍ تحميل الصفحة" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>

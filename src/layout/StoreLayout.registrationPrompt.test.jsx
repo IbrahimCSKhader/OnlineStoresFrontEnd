@@ -51,6 +51,21 @@ beforeEach(() => {
   useStorefrontSession.mockReturnValue({ hasScopedStorefrontSession: false });
 });
 
+it("shows the store loader while the first store request is pending", () => {
+  useStoreBySlug.mockReturnValue({ data: undefined, isLoading: true });
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ThemeProvider theme={storefrontTheme}>
+        <MemoryRouter initialEntries={["/market/first"]}>
+          <Routes><Route path="/market/:slug" element={<StoreLayout />} /></Routes>
+        </MemoryRouter>
+      </ThemeProvider>
+    </QueryClientProvider>,
+  );
+  expect(screen.getByRole("progressbar", { name: "جارٍ تحميل الصفحة" })).toHaveAttribute("aria-valuenow", "12");
+  expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+});
+
 it.each([
   ["/market/sallabasket/products", "F", true, true, 1200],
   ["/market/sallabasket/products", "F", false, false, 1200],
