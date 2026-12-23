@@ -788,3 +788,49 @@ html[data-theme-template] .page-store-details--category-grid .page-store-details
   .page-store-details--bilsan .page-store-details__hero-media { aspect-ratio: 4 / 3; }
   .page-store-details--bilsan .page-store-details__brand-row { width: 86%; padding: 20px 14px; }
 }
+
+.page-store-details .page-store-details__categories-grid {
+  --category-columns: 4;
+  --category-gap: 16px;
+  --category-card-width: calc((100% - 48px) / 4);
+  gap: var(--category-gap);
+  max-height: none;
+}
+
+.page-store-details .page-store-details__categories-grid--carousel {
+  grid-template-columns: none;
+  grid-template-rows: 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--category-card-width);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-store-details .page-store-details__categories-grid--carousel > * {
+  scroll-snap-align: start;
+}
+
+.page-store-details .page-store-details__categories-grid--expanded {
+  grid-template-columns: repeat(var(--category-columns), minmax(0, 1fr));
+  grid-auto-flow: row;
+  overflow: visible;
+}
+
+@media (max-width: 899px) {
+  .page-store-details .page-store-details__categories-grid {
+    --category-columns: 3;
+    --category-gap: 14px;
+    --category-card-width: calc((100% - 28px) / 3);
+  }
+}
+
+@media (max-width: 639px) {
+  .page-store-details .page-store-details__categories-grid {
+    --category-columns: 2;
+    --category-gap: 10px;
+    --category-card-width: calc((100% - 10px) / 2);
+  }
+}

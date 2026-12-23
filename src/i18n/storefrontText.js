@@ -1,5 +1,7 @@
 // Storefront copy only. Content authored by merchants is translated by the API.
 export const storefrontTextRows = [
+  ["عرض كل التصنيفات", "View all categories", "הצגת כל הקטגוריות"],
+  ["عرض أقل", "Show less", "הצג פחות"],
   ["بريميوم أوفير", "Premium offer", "מבצע פרימיום"],
   ["ينتهي العرض خلال", "Offer ends in", "המבצע מסתיים בעוד"],
   ["احصل على العرض", "Get the offer", "לרכישת המבצע"],

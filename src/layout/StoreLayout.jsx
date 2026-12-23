@@ -1,4 +1,5 @@
-import { Outlet, useParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Outlet, useLocation, useParams } from "react-router-dom";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -7,6 +8,7 @@ import Header from "../components/layout/Header/Header.jsx";
 import StoreFooter from "../components/layout/StoreFooter.jsx";
 import StoreRegistrationPrompt from "../components/auth/StoreRegistrationPrompt.jsx";
 import StoreFavoritesProvider from "../components/storefront/StoreFavoritesProvider.jsx";
+import StoreNavigationLoader from "../components/storefront/StoreNavigationLoader.jsx";
 import useStoreBySlug from "../hooks/stores/useStoreBySlug.js";
 import useStorefrontLanguage from "../hooks/storefront/useStorefrontLanguage.js";
 import useOwnerStorePreview from "../hooks/stores/useOwnerStorePreview.js";
@@ -22,6 +24,8 @@ import "../theme/veloura.css";
 
 export default function StoreLayout() {
   const { slug = "" } = useParams();
+  const location = useLocation();
+  const contentRef = useRef(null);
   const theme = useTheme();
   const { t, language, dir, locale, isLanguageLoading } = useStorefrontLanguage();
   const customDomainHost = getCurrentCustomDomainHost();
@@ -44,6 +48,28 @@ export default function StoreLayout() {
   useStoreInstallManifest(effectiveSlug);
   useStoreBranding(store);
 
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content || typeof IntersectionObserver === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("store-section--revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px 24px 0px" });
+    const observeSections = () => {
+      content.querySelectorAll("[data-scroll-section], .storefront-section").forEach((section) => {
+        if (!section.classList.contains("store-section--revealed")) observer.observe(section);
+      });
+    };
+    const mutations = new MutationObserver(observeSections);
+    mutations.observe(content, { childList: true, subtree: true });
+    observeSections();
+    return () => { observer.disconnect(); mutations.disconnect(); };
+  }, [location.pathname, store?.id]);
+
   if (isLanguageLoading || (storeQuery.isLoading && !store)) {
     return <Box className="store-layout" aria-busy="true" sx={{ minHeight: "60vh" }} />;
   }
@@ -56,12 +82,13 @@ export default function StoreLayout() {
     >
       <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}`} dir={dir} lang={locale}>
         <Header appNavbar={appNavbar} />
-        <Box component="main" className="store-layout__content">
+        <Box component="main" className="store-layout__content" ref={contentRef}>
           {isOwnerPreview ? (
             <Alert severity="info" className="store-layout__preview-alert">{t("هذه معاينة كتاجر. أزرار السلة والشراء معطلة هنا لعرض الواجهة فقط.")}</Alert>
           ) : null}
-          <Outlet />
+          <div key={location.pathname} className="store-layout__route"><Outlet /></div>
         </Box>
+        <StoreNavigationLoader store={store} contentRef={contentRef} />
         <Box className="store-layout__footer" id="store-footer">
           <StoreFooter store={store} slug={effectiveSlug} />
         </Box>

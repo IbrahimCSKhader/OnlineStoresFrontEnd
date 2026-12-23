@@ -64,6 +64,7 @@ export default function StoreDetails() {
     storeId: "",
     count: null,
   });
+  const [showAllCategories, setShowAllCategories] = useState(false);
   const deferredSearchText = useDeferredValue(searchText);
   const recordedVisitRef = useRef("");
   const { isOwnerPreview, previewSearch, buildStorePreviewPath } =
@@ -279,18 +280,35 @@ export default function StoreDetails() {
       </>}
       {!library && store?.appearance?.sections?.showFeaturedProducts !== false && <ProductCarousel products={highlights} productPath={(id) => buildStorePreviewPath(`/market/${store.slug}/product/${id}`)} bundleProductIds={bundleProductIds} bundleOffers={(offersQuery.data || []).filter(o => Number(o.type) === 1)} titleKey={store.slug === "bilsan-design" ? "الأكثر طلبا" : "مختارات المتجر"} />}
       {!library && !categoryGrid && (!veloura || (offersQuery.data || []).length > 0) && <StoreOffers store={store} disabled={isOwnerPreview} />}
-      {!library && <Box className="storefront-section">
+      <Box className="storefront-section">
         <Box className="storefront-section__head">
           <Box className="storefront-section__copy">
             <span className="storefront-eyebrow">{t("التصنيفات")}</span>
             <Typography variant="h3">{t("التصنيفات الرئيسية")}</Typography>
           </Box>
+          {categorySummary.length > 0 && (
+            <AppButton
+              type="button"
+              variant="outlined"
+              aria-controls="store-home-categories"
+              aria-expanded={showAllCategories}
+              onClick={() => setShowAllCategories((current) => !current)}
+            >
+              {t(showAllCategories ? "عرض أقل" : "عرض كل التصنيفات")}
+            </AppButton>
+          )}
         </Box>
 
         {categoriesQuery.isLoading && !categorySummary.length ? (
           <EmptyState title={t("جاري تحميل التصنيفات...")} />
         ) : categorySummary.length ? (
-          <Box className="page-store-details__categories-grid" tabIndex={0} role="region" aria-label={t("التصنيفات الرئيسية")}>
+          <Box
+            id="store-home-categories"
+            className={`page-store-details__categories-grid page-store-details__categories-grid--${showAllCategories ? "expanded" : "carousel"}`}
+            tabIndex={showAllCategories ? undefined : 0}
+            role="region"
+            aria-label={t("التصنيفات الرئيسية")}
+          >
             {categorySummary.map((category) => {
               const configuredCategoryImage = resolveAssetUrl(category.imageUrl);
               const categoryProductImage = resolveAssetUrl(
@@ -339,7 +357,7 @@ export default function StoreDetails() {
             description={t("ستظهر التصنيفات هنا بمجرد إضافة أقسام ومنتجات داخل المتجر.")}
           />
         )}
-      </Box>}
+      </Box>
 
       {library && !alaa && store.storeStory && <Box className="page-store-details__library-story"><Typography variant="h3">عن المؤلف</Typography><Typography>{store.storeStory}</Typography></Box>}
       {!categoryGrid && <>

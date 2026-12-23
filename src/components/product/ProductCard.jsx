@@ -3,7 +3,7 @@ import useOffers from "../../hooks/offers/useOffers.js";
 import OfferBadge from "../offers/OfferBadge.jsx";
 import useStorefrontLanguage from "../../hooks/storefront/useStorefrontLanguage.js";
 import AlaaCover from "../storefront/AlaaCover.jsx";
-import { memo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import IconButton from "@mui/material/IconButton";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
@@ -48,7 +48,10 @@ function ProductCard({
   const [quantity, setQuantity] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [addError, setAddError] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
   const inFlight = useRef(false);
+  const feedbackTimer = useRef(null);
+  useEffect(() => () => clearTimeout(feedbackTimer.current), []);
   const normalizedProduct = normalizeProductDto(product);
   const offers = useOffers(normalizedProduct.storeId);
   const bundle = (offers.data || []).find(o => Number(o.type) === 1 && o.items.some(i => i.productId === normalizedProduct.id));
@@ -95,7 +98,12 @@ function ProductCard({
     setAddError(false);
     try {
       const result = await onAddToCart(normalizedProduct, selectedQuantity);
-      if (result !== false) setQuantity(1);
+      if (result !== false) {
+        setQuantity(1);
+        setJustAdded(true);
+        clearTimeout(feedbackTimer.current);
+        feedbackTimer.current = setTimeout(() => setJustAdded(false), 1500);
+      }
     } catch {
       setAddError(true);
     } finally {
@@ -262,8 +270,8 @@ function ProductCard({
             disabled={cartDisabled || selectedQuantity < 1}
             aria-label={t("أضف إلى السلة")}
             startIcon={alaa ? undefined : <LocalMallRoundedIcon fontSize="small" />}
-            className="product-card__add-button"
-          >{alaa ? <AddRoundedIcon fontSize="small" /> : t("أضف إلى السلة")}</AppButton>
+            className={`product-card__add-button${justAdded ? " product-card__add-button--added" : ""}`}
+          >{justAdded ? t("تمت الإضافة ✓") : alaa ? <AddRoundedIcon fontSize="small" /> : t("أضف إلى السلة")}</AppButton>
         </Box>
       ) : null}
     </SurfaceCard>

@@ -24,9 +24,17 @@ const show = () => render(<MemoryRouter initialEntries={["/market/demo"]}><Route
 it("shows every category as a linked tile, preserving preview navigation", () => {
   state.template = "C";
   const { container } = show();
+  const categories = container.querySelector(".page-store-details__categories-grid");
+  const toggle = screen.getByRole("button", { name: "عرض كل التصنيفات" });
+  expect(categories).toHaveClass("page-store-details__categories-grid--carousel");
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
   expect(container.querySelectorAll(".page-store-details__category-card")).toHaveLength(13);
   expect(container.querySelectorAll(".page-store-details__category-tile-image")).toHaveLength(13);
   expect(screen.queryByText("جميع المنتجات")).toBeNull();
+  fireEvent.click(toggle);
+  expect(categories).toHaveClass("page-store-details__categories-grid--expanded");
+  expect(screen.getByRole("button", { name: "عرض أقل" })).toHaveAttribute("aria-expanded", "true");
+  expect(container.querySelectorAll(".page-store-details__category-card")).toHaveLength(13);
   fireEvent.click(screen.getByRole("link", { name: "Brand 12" }));
   expect(screen.getByText("Category products")).toBeVisible();
 });
@@ -42,7 +50,8 @@ it("renders the library layout from the saved template while keeping the catalog
   const { container } = show();
   expect(container.querySelector(".page-store-details--library")).not.toBeNull();
   expect(screen.getByText("Author story")).toBeVisible();
-  expect(container.querySelector(".page-store-details__categories-grid")).toBeNull();
+  expect(container.querySelector(".page-store-details__categories-grid--carousel")).not.toBeNull();
+  expect(screen.getByRole("button", { name: "عرض كل التصنيفات" })).toBeVisible();
   expect(screen.getByText("إصدارات المكتبة")).toBeVisible();
   expect(container.querySelector(".page-store-details__featured")).toBeNull();
 });
