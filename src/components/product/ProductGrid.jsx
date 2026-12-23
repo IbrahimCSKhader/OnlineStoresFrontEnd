@@ -4,10 +4,13 @@ import Skeleton from "@mui/material/Skeleton";
 import ProductCard from "./ProductCard.jsx";
 import { buildProductScrollAnchorId } from "../../utils/scrollRestoration.js";
 
-function LazyProductCard({ anchorId, children }) {
+function LazyProductCard({ anchorId, index, children }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === "undefined",
+  );
+  const [hasEntered, setHasEntered] = useState(
+    () => typeof IntersectionObserver === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true,
   );
 
   useEffect(() => {
@@ -32,8 +35,25 @@ function LazyProductCard({ anchorId, children }) {
     return () => observer.disconnect();
   }, [isVisible]);
 
+  useEffect(() => {
+    if (!isVisible || hasEntered || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setHasEntered(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -20px 0px" });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [hasEntered, isVisible]);
+
   return (
-    <Box ref={ref} id={`${anchorId}-shell`} className="product-card-lazy-shell">
+    <Box
+      ref={ref}
+      id={`${anchorId}-shell`}
+      className={`product-card-lazy-shell${hasEntered ? " product-card-lazy-shell--entered" : ""}`}
+      style={{ "--product-reveal-delay": `${(index % 4) * 55}ms` }}
+    >
       {isVisible ? children : <Box className="product-card-placeholder" />}
     </Box>
   );
@@ -62,7 +82,7 @@ export default function ProductGrid({
           index,
         });
         return (
-          <LazyProductCard key={product.id ?? `${product.name}-${product.slug}`} anchorId={anchorId}>
+          <LazyProductCard key={product.id ?? `${product.name}-${product.slug}`} anchorId={anchorId} index={index}>
             <ProductCard
               product={product}
               storeSlug={storeSlug}

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
@@ -40,6 +40,26 @@ function renderProductGrid(ui) {
 }
 
 describe("ProductGrid", () => {
+  it("reveals a product when its card enters the viewport", () => {
+    const observers = [];
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback, options) { this.callback = callback; this.options = options; observers.push(this); }
+      observe() {}
+      disconnect() {}
+    });
+    try {
+      const { container } = renderProductGrid(<ProductGrid products={[products[0]]} storeSlug="iz3tr" />);
+      const shell = container.querySelector(".product-card-lazy-shell");
+      expect(shell).not.toHaveClass("product-card-lazy-shell--entered");
+      act(() => observers.find((observer) => observer.options.rootMargin === "360px 0px").callback([{ isIntersecting: true }]));
+      expect(container.querySelector(".product-card")).toBeInTheDocument();
+      act(() => observers.find((observer) => observer.options.threshold === 0.12).callback([{ isIntersecting: true }]));
+      expect(shell).toHaveClass("product-card-lazy-shell--entered");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("renders product cards inside lazy shells without hiding visible products", () => {
     const onAddToCart = vi.fn();
     const { container } = renderProductGrid(
