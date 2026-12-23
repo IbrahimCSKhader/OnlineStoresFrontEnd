@@ -151,6 +151,10 @@
   background: var(--surface-low);
 }
 
+@media (max-width: 899px) {
+  .product-card__media { aspect-ratio: 5 / 4; }
+}
+
 .product-card__image,
 .product-card__media-empty {
   width: 100%;
