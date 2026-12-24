@@ -21,6 +21,7 @@ import "./StoreLayout.css";
 import { isAlaaStore } from "../theme/alaaTheme.js";
 import "../theme/alaa.css";
 import "../theme/veloura.css";
+import "../theme/bilsan.css";
 
 export default function StoreLayout() {
   const { slug = "" } = useParams();
@@ -43,6 +44,7 @@ export default function StoreLayout() {
     normalizeStoreThemeTemplate(store?.themeTemplate ?? store?.ThemeTemplate) === "O";
   const alaa = isAlaaStore(store);
   const veloura = effectiveSlug.toLowerCase() === "veloura-luxe";
+  const bilsan = effectiveSlug.toLowerCase() === "bilsan-design";
   const appNavbar = Boolean(store?.id) && (alaa || useBottomNavigation || (!isSallabasket && hasAppNavbarTemplate));
   const initialLoading = isLanguageLoading || (storeQuery.isLoading && !store);
 
@@ -72,7 +74,7 @@ export default function StoreLayout() {
   }, [initialLoading, location.pathname, store?.id]);
 
   return (
-    <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}`} dir={dir} lang={locale} aria-busy={initialLoading || undefined}>
+    <Box className={`store-layout${appNavbar ? " store-layout--app-navbar" : ""}${alaa ? " store-layout--alaa" : ""}${veloura ? " store-layout--veloura" : ""}${bilsan ? " store-layout--bilsan" : ""}`} dir={dir} lang={locale} aria-busy={initialLoading || undefined}>
       {!initialLoading && <StoreFavoritesProvider
         storeId={store?.id}
         storeSlug={effectiveSlug}

@@ -1,0 +1,32 @@
+/* Give Bilsan's catalog more room while keeping the existing card design. */
+.store-layout--bilsan .store-layout__content {
+  width: min(100%, 1480px);
+  padding-inline: clamp(12px, 1.2vw, 24px);
+}
+
+/* The main catalog normally centers three 340px cards. Use the side space for four. */
+.store-layout--bilsan .page-store-details .page-store-details__catalog .storefront-products-grid--all {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: stretch;
+  gap: 14px;
+}
+
+.store-layout--bilsan .page-store-details .page-store-details__catalog .storefront-products-grid--all > * {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .store-layout--bilsan .page-store-details .page-store-details__catalog .storefront-products-grid--all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .store-layout--bilsan .page-store-details .page-store-details__catalog .storefront-products-grid--all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
