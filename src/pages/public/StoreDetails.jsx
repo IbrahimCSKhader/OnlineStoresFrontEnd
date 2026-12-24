@@ -64,7 +64,6 @@ export default function StoreDetails() {
     storeId: "",
     count: null,
   });
-  const [showAllCategories, setShowAllCategories] = useState(false);
   const deferredSearchText = useDeferredValue(searchText);
   const recordedVisitRef = useRef("");
   const { isOwnerPreview, previewSearch, buildStorePreviewPath } =
@@ -286,17 +285,6 @@ export default function StoreDetails() {
             <span className="storefront-eyebrow">{t("التصنيفات")}</span>
             <Typography variant="h3">{t("التصنيفات الرئيسية")}</Typography>
           </Box>
-          {categorySummary.length > 0 && (
-            <AppButton
-              type="button"
-              variant="outlined"
-              aria-controls="store-home-categories"
-              aria-expanded={showAllCategories}
-              onClick={() => setShowAllCategories((current) => !current)}
-            >
-              {t(showAllCategories ? "عرض أقل" : "عرض كل التصنيفات")}
-            </AppButton>
-          )}
         </Box>
 
         {categoriesQuery.isLoading && !categorySummary.length ? (
@@ -304,8 +292,7 @@ export default function StoreDetails() {
         ) : categorySummary.length ? (
           <Box
             id="store-home-categories"
-            className={`page-store-details__categories-grid page-store-details__categories-grid--${showAllCategories ? "expanded" : "carousel"}`}
-            tabIndex={showAllCategories ? undefined : 0}
+            className="page-store-details__categories-grid"
             role="region"
             aria-label={t("التصنيفات الرئيسية")}
           >

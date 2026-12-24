@@ -66,12 +66,12 @@ it("shows the full product count below the cover independently of product stock"
   expect(storeApi.getStoreStatistics).toHaveBeenCalledWith("shoman");
 });
 
-it("renders categories beyond the first eight in the scrollable category region", async () => {
+it("renders all categories directly in the category grid", async () => {
  vi.mocked(useCategories).mockReturnValueOnce({data:Array.from({length:12},(_,i)=>({id:`cat-${i}`,name:`Category ${i}`})),isLoading:false});
  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
  vi.mocked(useCategories).mockReturnValue({data:Array.from({length:12},(_,i)=>({id:`cat-${i}`,name:`Category ${i}`})),isLoading:false});
  const view=render(<QueryClientProvider client={client}><MemoryRouter initialEntries={["/market/shomanhome"]}><Routes><Route path="/market/:slug" element={<StoreDetails/>}/></Routes></MemoryRouter></QueryClientProvider>);
  await waitFor(()=>expect(view.container.querySelectorAll(".page-store-details__categories-grid a")).toHaveLength(12));
- expect(view.container.querySelector(".page-store-details__categories-grid")).toHaveAttribute("tabindex","0");
+ expect(view.container.querySelector(".page-store-details__categories-grid")).not.toHaveAttribute("tabindex");
  vi.mocked(useCategories).mockReturnValue({data:[],isLoading:false});
 });
