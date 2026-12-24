@@ -39,13 +39,18 @@ it.each(["/", "/market/demo", "/owner"])("moves preferences into the compact men
   fireEvent.click(screen.getByRole("button", { name: "ليلي" }));
   expect(state.setVariant).toHaveBeenCalledWith("dark");
 });
-it("keeps desktop preferences in the header", () => {
+it("keeps desktop navigation and preferences in the menu", () => {
   state.compact = false;
   show("/market/demo");
   const header = screen.getByRole("banner");
-  expect(within(header).getByRole("button", { name: "الثيمات" })).toBeVisible();
-  expect(within(header).getByRole("button", { name: "اللغة" })).toBeVisible();
-  expect(screen.queryByRole("button", { name: "فتح القائمة" })).toBeNull();
+  expect(within(header).queryByRole("button", { name: "الثيمات" })).toBeNull();
+  expect(within(header).queryByRole("button", { name: "اللغة" })).toBeNull();
+  expect(within(header).queryByRole("link", { name: "المنتجات" })).toBeNull();
+  fireEvent.click(within(header).getByRole("button", { name: "فتح القائمة" }));
+  const drawer = document.getElementById("store-navigation-drawer");
+  expect(within(drawer).getByRole("link", { name: "المنتجات" })).toBeVisible();
+  expect(within(drawer).getByRole("button", { name: "الثيمات" })).toBeVisible();
+  expect(within(drawer).getByRole("button", { name: "اللغة" })).toBeVisible();
 });
 it("does not add a language selector to a store with switching disabled", () => {
   state.switching = false;

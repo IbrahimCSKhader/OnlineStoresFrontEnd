@@ -21,8 +21,8 @@
 }
 
 .store-navbar--bilsan .store-navbar__toolbar {
-  min-height: 92px;
-  padding: 12px clamp(18px, 4vw, 64px);
+  min-height: 72px;
+  padding: 10px clamp(12px, 2vw, 28px);
   border-radius: 0;
   background: #fffdfb;
   box-shadow: none;
@@ -55,13 +55,13 @@
 
 .store-navbar__toolbar {
   width: min(100%, var(--max-width));
-  min-height: 76px;
+  min-height: 68px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: var(--space-5);
-  padding: 12px 16px;
+  gap: var(--space-3);
+  padding: 10px 14px;
   border: 0;
   border-radius: calc(var(--radius-xxl) - 6px);
   background: var(--nav-glass);
@@ -75,6 +75,7 @@
   gap: var(--space-4);
   color: inherit;
   min-width: 0;
+  max-width: min(38vw, 260px);
 }
 
 .store-navbar__brand-mark {
@@ -168,7 +169,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-3);
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .store-navbar__auth-wrap {
@@ -644,6 +646,10 @@ html[data-theme-template="red"] .store-navbar__theme-option--active {
 }
 
 @media (max-width: 639px) {
+  .store-navbar__actions .store-navbar__profile-trigger {
+    display: none;
+  }
+
   .store-navbar__toolbar {
     gap: var(--space-3);
     padding-inline: 10px;

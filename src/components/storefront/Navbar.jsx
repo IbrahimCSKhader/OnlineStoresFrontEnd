@@ -16,8 +16,6 @@ import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material/styles";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
@@ -217,8 +215,6 @@ function NavLinks({ items, onNavigate, drawer = false, resolveTo }) {
 }
 
 export default function Navbar({ appNavbar = false }) {
-  const theme = useTheme();
-  const isCompactHeader = useMediaQuery(theme.breakpoints.down("lg"));
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [profileAnchorEl, setProfileAnchorEl] = useState(null);
   const { variant, setVariant, availableVariants } = useAppThemeVariant();
@@ -799,32 +795,6 @@ export default function Navbar({ appNavbar = false }) {
     );
   };
 
-  const renderDesktopActions = () => {
-    if (isOwnerPreview) {
-      return renderPlatformButtons();
-    }
-
-    if (isStoreCustomerSignedIn) {
-      return renderStoreCustomerProfileMenu();
-    }
-
-    if (isScopedOwnerDashboard) {
-      return renderOwnerDashboardButtons();
-    }
-
-    if (shouldTreatPlatformUserAsGuestOnStorefront) {
-      return renderGuestButtons();
-    }
-
-    if (isPlatformAuthenticated) {
-      return canShowPlatformDashboardButton
-        ? renderPlatformButtons()
-        : renderOwnerDashboardButtons();
-    }
-
-    return renderGuestButtons();
-  };
-
   const renderDrawerAccountSection = () => {
     const contactButton = (
       <ContactDeveloperButton
@@ -923,11 +893,11 @@ export default function Navbar({ appNavbar = false }) {
           <GridViewRoundedIcon fontSize="small" />
           <span className="app-navbar__label">{copy.products}</span>
         </IconButton>}
-        <IconButton className="app-navbar__action" aria-label={isAlaaStore(activeStore) ? "حسابي" : t("فتح القائمة")}
+        <IconButton className="app-navbar__action" aria-label={t("فتح القائمة")}
           aria-expanded={drawerOpen} aria-controls={drawerOpen ? "store-navigation-drawer" : undefined}
           onClick={() => setDrawerOpen(true)}>
-          {isAlaaStore(activeStore) ? <PersonRoundedIcon fontSize="small" /> : <MenuRoundedIcon fontSize="small" />}
-          <span className="app-navbar__label">{isAlaaStore(activeStore) ? "حسابي" : t("المزيد")}</span>
+          <MenuRoundedIcon fontSize="small" />
+          <span className="app-navbar__label">{t("المزيد")}</span>
         </IconButton>
       </Box>
     ) : (
@@ -949,52 +919,21 @@ export default function Navbar({ appNavbar = false }) {
           </Box>
         </Box>
 
-        {!isCompactHeader && navItems.length ? (
-          <Box
-            component="nav"
-            className="store-navbar__nav"
-            aria-label={t("التنقل الرئيسي")}
-          >
-            <NavLinks items={navItems} resolveTo={buildStorePreviewPath} />
-          </Box>
-        ) : (
-          <Box className="store-navbar__spacer" />
-        )}
+        <Box className="store-navbar__spacer" />
 
         <Box className="store-navbar__actions">
-          {!isCompactHeader ? renderPreferences() : null}
           {renderCartButton()}
           {activeStoreSlug && <StoreFavoritesButton storeSlug={activeStoreSlug} />}
-          {!isCompactHeader ? (
-            <ContactDeveloperButton
-              message={t("مرحبًا، أحتاج مساعدة بخصوص المتجر")}
-              label={t("الدعم")}
-              variant="text"
-              className="store-navbar__support-button"
-            />
-          ) : null}
-
-          {!isCompactHeader ? renderStoreRegisterButton() : null}
-
-          {!isCompactHeader ? (
-            <Stack
-              direction="row"
-              spacing={1}
-              className="store-navbar__auth-wrap"
-            >
-              {renderDesktopActions()}
-            </Stack>
-          ) : (
-            <IconButton
-              className="store-navbar__icon-button"
-              aria-label={t("فتح القائمة")}
-              aria-expanded={drawerOpen}
-              aria-controls={drawerOpen ? "store-navigation-drawer" : undefined}
-              onClick={() => setDrawerOpen(true)}
-            >
-              <MenuRoundedIcon />
-            </IconButton>
-          )}
+          {renderStoreCustomerProfileMenu()}
+          <IconButton
+            className="store-navbar__icon-button"
+            aria-label={t("فتح القائمة")}
+            aria-expanded={drawerOpen}
+            aria-controls={drawerOpen ? "store-navigation-drawer" : undefined}
+            onClick={() => setDrawerOpen(true)}
+          >
+            <MenuRoundedIcon />
+          </IconButton>
         </Box>
       </Toolbar>
     </AppBar>
@@ -1002,7 +941,7 @@ export default function Navbar({ appNavbar = false }) {
 
       <Drawer
         anchor="right"
-        open={(appNavbar || isCompactHeader) && drawerOpen}
+        open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         PaperProps={{ id: "store-navigation-drawer", className: "store-navbar__drawer", dir, lang: locale }}
       >
@@ -1038,11 +977,11 @@ export default function Navbar({ appNavbar = false }) {
               <ThemeToggleButton variant={variant} onSelect={setVariant} options={themeOptions} />
             </Box>
           </Box>
-        ) : isCompactHeader ? (
+        ) : (
           <Box className="store-navbar__drawer-preferences">
             {renderPreferences()}
           </Box>
-        ) : null}
+        )}
 
         {navItems.length ? <Box className="store-navbar__drawer-section">
           <Typography variant="overline" className="storefront-eyebrow">{t("التنقل")}</Typography>
