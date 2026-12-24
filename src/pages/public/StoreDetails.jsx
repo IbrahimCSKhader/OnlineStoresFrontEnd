@@ -48,6 +48,7 @@ import { isAlaaStore } from "../../theme/alaaTheme.js";
 import VelouraHero from "../../components/storefront/VelouraHero.jsx";
 import AlaaHero from "../../components/storefront/AlaaHero.jsx";
 import StoreImageGallery from "../../components/storefront/StoreImageGallery.jsx";
+import DudeSportsHero from "../../components/storefront/DudeSportsHero.jsx";
 
 const CATALOG_PAGE_SIZE = 12;
 const initialView = { searchText: "", selectedCategoryId: "all" };
@@ -137,6 +138,7 @@ export default function StoreDetails() {
   const categoryGrid = templateCode === "C";
   const alaa = isAlaaStore(store);
   const veloura = store?.slug?.toLowerCase() === "veloura-luxe";
+  const dudeSports = templateCode === "S";
   const library = templateCode === "K" || alaa;
   const categorySummary = useMemo(
     () => categories,
@@ -247,7 +249,7 @@ export default function StoreDetails() {
         <Alert severity="success">{t("تمت إضافة المنتج إلى السلة.")}</Alert>
       ) : null}
 
-      {alaa ? <AlaaHero store={store} products={products.filter(isProductActive)} buildPath={buildStorePreviewPath} /> : veloura ? <VelouraHero store={store} buildPath={buildStorePreviewPath} /> : <SurfaceCard variant="hero" className={logoCover ? "page-store-details__hero page-store-details__hero--logo" : "page-store-details__hero"}>
+      {dudeSports ? <DudeSportsHero store={store} buildPath={buildStorePreviewPath} /> : alaa ? <AlaaHero store={store} products={products.filter(isProductActive)} buildPath={buildStorePreviewPath} /> : veloura ? <VelouraHero store={store} buildPath={buildStorePreviewPath} /> : <SurfaceCard variant="hero" className={logoCover ? "page-store-details__hero page-store-details__hero--logo" : "page-store-details__hero"}>
         {bilsan && <div className="page-store-details__bilsan-announcement">تفاصيل جميلة لكل زاوية في بيتك</div>}
         <Box className="page-store-details__brand-row">
           {!bilsan && (logoImage ? (

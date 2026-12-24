@@ -1220,6 +1220,47 @@ export const themeCatalog = {
   },
 };
 
+themeCatalog["dude-sports"] = {
+  ...themeCatalog.red,
+  id: "dude-sports",
+  label: "Dude Sports",
+  navigationLabel: "DUDE SPORTS",
+  template: "dude-sports",
+  palette: {
+    ...themeCatalog.red.palette,
+    primary: "#D72332",
+    primaryContainer: "#B61C2B",
+    secondary: "#E9EAEC",
+    accent: "#D72332",
+    background: "#F3F3F3",
+    surface: "#FFFFFF",
+    surfaceLow: "#EEEEEF",
+    surfaceCard: "#FFFFFF",
+    surfaceBright: "#FFFFFF",
+    surfaceAlt: "#E5E5E6",
+    surfaceElevated: "#FFFFFF",
+    surfaceContrast: "#111214",
+    textPrimary: "#111214",
+    textSecondary: "#45474B",
+    textMuted: "#686B70",
+    border: "#D7D8DB",
+    borderStrong: "#96999E",
+    outlineVariant: "#D7D8DB",
+    hover: "#F5DDE0",
+    active: "#EFC9CE",
+  },
+  gradients: {
+    page: "linear-gradient(180deg, #F7F7F7 0%, #EEEEEF 100%)",
+    hero: "linear-gradient(135deg, #111214 0%, #25272A 100%)",
+    accent: "linear-gradient(135deg, #D72332 0%, #A61826 100%)",
+  },
+  shadows: {
+    soft: "0 8px 24px rgba(17, 18, 20, .08)",
+    medium: "0 16px 36px rgba(17, 18, 20, .12)",
+    strong: "0 24px 56px rgba(17, 18, 20, .2)",
+  },
+};
+
 export const tokens = {
   spacingScale,
   typography,

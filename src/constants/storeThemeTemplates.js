@@ -5,6 +5,11 @@ export const STORE_THEME_TEMPLATES = [
     preview: { light: ["#F7F6F1", "#FFFFFF", "#084C37"], dark: ["#F7F6F1", "#FFFFFF", "#084C37"] },
   },
   {
+    value: "S", label: "DUDE SPORTS", template: "dude-sports", storeSlug: "dude-sports",
+    lightVariant: "dude-sports", darkVariant: "dude-sports",
+    preview: { light: ["#101113", "#FFFFFF", "#D72332"], dark: ["#101113", "#FFFFFF", "#D72332"] },
+  },
+  {
     value: "K",
     label: "مكتبة",
     template: "library",

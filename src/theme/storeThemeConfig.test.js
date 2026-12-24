@@ -5,6 +5,15 @@ import { buildThemeProfile } from "./themes.js";
 import { relativeLuminance } from "./branding.js";
 
 describe("resolveStoreThemeConfig", () => {
+  it("resolves the Dude Sports template and its dedicated palette", () => {
+    expect(normalizeStoreThemeTemplate(" s ")).toBe("S");
+    expect(resolveStoreThemeConfig({ slug: "dude-sports", themeTemplate: "S" })).toEqual({
+      defaultVariant: "dude-sports", availableVariants: ["dude-sports"],
+    });
+    const profile = buildThemeProfile("dude-sports");
+    expect(profile.template).toBe("dude-sports");
+    expect(profile.palette.background).toBe("#F3F3F3");
+  });
   it("keeps the App Navbar template in both branded color modes", () => {
     const theme = resolveStoreThemeConfig({ themeTemplate: "O" });
     expect(theme.defaultVariant).toBe("app-navbar-dark");

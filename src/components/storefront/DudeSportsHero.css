@@ -1,0 +1,19 @@
+.dude-sports-hero { direction: rtl; display: grid; grid-template-columns: 1fr 0.93fr; min-height: 560px; overflow: hidden; background: #111214; color: #fff; border-radius: 24px; box-shadow: 0 24px 60px #1112142b; }
+.dude-sports-hero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(32px, 6vw, 88px); background: radial-gradient(circle at 0 100%, #75202a 0%, transparent 42%), #111214; }
+.dude-sports-hero__eyebrow { display: flex; align-items: center; gap: 10px; color: #e8e8e8; font: 700 12px/1.2 Inter, sans-serif; letter-spacing: .2em; direction: ltr; }
+.dude-sports-hero__eyebrow span { width: 24px; height: 3px; background: #e42637; }
+.dude-sports-hero__logo { width: 112px; height: 82px; margin-top: 24px; object-fit: contain; object-position: center; background: #fff; border-radius: 12px; padding: 3px; }
+.dude-sports-hero h1 { margin: 20px 0 16px; font: 900 clamp(3.1rem, 6vw, 6.5rem)/1.05 "IBM Plex Sans Arabic", sans-serif; letter-spacing: -.055em; }
+.dude-sports-hero h1 em { color: #e42637; font-style: normal; }
+.dude-sports-hero p { max-width: 430px; color: #d2d3d5; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.9; }
+.dude-sports-hero__cta { display: inline-flex; align-items: center; gap: 22px; margin-top: 30px; padding: 16px 28px; background: #d72332; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 800; transition: transform .2s, background .2s; }
+.dude-sports-hero__cta:hover { background: #f03545; transform: translateY(-3px); }
+.dude-sports-hero__index { margin-top: 40px; display: flex; gap: 12px; align-items: center; font: 800 12px/1 Inter, sans-serif; letter-spacing: .15em; direction: ltr; }
+.dude-sports-hero__index span { color: #85878b; font-weight: 500; }
+.dude-sports-hero__visual { position: relative; min-height: 560px; background: #d5d2cf; }
+.dude-sports-hero__visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1112142b, transparent 30%, #1112140d); pointer-events: none; }
+.dude-sports-hero__visual img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 25%; }
+.dude-sports-hero__visual-label { position: absolute; bottom: 24px; left: 24px; z-index: 1; padding: 9px 13px; background: #111214; color: #fff; font: 800 11px/1 Inter, sans-serif; letter-spacing: .2em; }
+html[data-theme-template="dude-sports"] .storefront-page .page-store-details__category-card { border-radius: 12px; }
+html[data-theme-template="dude-sports"] .storefront-page .page-store-details__category-card--image::before { background: linear-gradient(0deg, #111214e0, #11121408 75%); }
+@media (max-width: 800px) { .dude-sports-hero { grid-template-columns: 1fr; border-radius: 16px; } .dude-sports-hero__copy { min-height: 480px; padding: 36px 28px; } .dude-sports-hero__visual { min-height: 350px; } .dude-sports-hero__visual img { object-position: center 28%; } }

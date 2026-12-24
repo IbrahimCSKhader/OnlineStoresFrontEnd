@@ -85,6 +85,11 @@ export function normalizeStoreContactUsername(platform, username) {
     return youtubeValue.replace(/^@/, "");
   }
 
+  if (normalizedPlatform === STORE_CONTACT_PLATFORMS.Facebook) {
+    const profileId = rawValue.match(/(?:^|facebook\.com\/)profile\.php\?id=(\d+)/i)?.[1];
+    if (profileId) return `profile.php?id=${profileId}`;
+  }
+
   return rawValue
     .replace(/^https?:\/\/(www\.)?/i, "")
     .replace(/^instagram\.com\//i, "")
@@ -149,6 +154,9 @@ export function formatStoreContactValue(platform, username) {
     return normalizedUsername;
   }
 
+  if (normalizedPlatform === STORE_CONTACT_PLATFORMS.Facebook && normalizedUsername.startsWith("profile.php?id=")) {
+    return "Facebook";
+  }
   return `@${normalizedUsername}`;
 }
 
