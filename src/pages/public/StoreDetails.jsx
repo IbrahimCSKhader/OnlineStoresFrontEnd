@@ -272,7 +272,7 @@ export default function StoreDetails() {
       <StoreImageGallery store={store} language={language} />
 
       {!categoryGrid && <>
-      {!library && !veloura && store.isActive !== false && showStoreStatistics(store) && (
+      {!library && !veloura && !dudeSports && store.isActive !== false && showStoreStatistics(store) && (
         <StoreStatistics key={store.id} storeId={store.id} storeSlug={resolvedStoreSlug}
           visitCount={displayedVisitCount} isOwnerPreview={isOwnerPreview} />
       )}

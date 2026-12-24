@@ -15,5 +15,5 @@
 .dude-sports-hero__visual img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 25%; }
 .dude-sports-hero__visual-label { position: absolute; bottom: 24px; left: 24px; z-index: 1; padding: 9px 13px; background: #111214; color: #fff; font: 800 11px/1 Inter, sans-serif; letter-spacing: .2em; }
 html[data-theme-template="dude-sports"] .storefront-page .page-store-details__category-card { border-radius: 12px; }
-html[data-theme-template="dude-sports"] .storefront-page .page-store-details__category-card--image::before { background: linear-gradient(0deg, #111214e0, #11121408 75%); }
+html[data-theme-template="dude-sports"] .storefront-page .page-store-details__category-card--image::before { background: linear-gradient(0deg, #1112147a, #11121408 75%), var(--category-card-image, none) center / cover no-repeat; }
 @media (max-width: 800px) { .dude-sports-hero { grid-template-columns: 1fr; border-radius: 16px; } .dude-sports-hero__copy { min-height: 480px; padding: 36px 28px; } .dude-sports-hero__visual { min-height: 350px; } .dude-sports-hero__visual img { object-position: center 28%; } }
