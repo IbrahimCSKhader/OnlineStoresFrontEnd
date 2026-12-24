@@ -68,6 +68,7 @@
 
 .page-store-details__category-card--image {
   color: #ffffff;
+  align-content: end;
 }
 
 .page-store-details__category-card--image::before,
@@ -87,7 +88,7 @@
 
 .page-store-details__category-card--image::after {
   background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.72) 100%);
+    linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.42) 48%, rgba(15, 23, 42, 0.84) 100%);
 }
 
 .page-store-details__category-card--image:hover::before {
@@ -100,7 +101,19 @@
 }
 
 .page-store-details__category-card .MuiTypography-h6 {
-  line-height: 1.35;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+html[data-theme-template] .page-store-details:not(.page-store-details--category-grid) .page-store-details__category-card--image .MuiTypography-h6 {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgb(20 18 20 / 78%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
 }
 
 .page-store-details__category-card .MuiTypography-body2 {
@@ -545,11 +558,11 @@ html[data-theme-template] .page-store-details--category-grid .page-store-details
   object-fit: contain;
   border-radius: 8px;
 }
-html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card h6 { font-size: 1rem; position: relative; flex-shrink: 0; min-height: 2.5em; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card h6 { font-size: 1rem; font-weight: 800; position: relative; flex-shrink: 0; min-height: 2.5em; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card p { display: none; }
 @media (max-width: 600px) {
   html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card { padding: 8px; gap: 6px; }
-  html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card h6 { font-size: .875rem; }
+  html[data-theme-template] .page-store-details--category-grid .page-store-details__category-card h6 { font-size: .95rem; }
 }
 
 /* The K template renders live categories and products as shelves in a reading room. */
@@ -820,5 +833,13 @@ html[data-theme-template] .page-store-details .page-store-details__category-card
   .page-store-details .page-store-details__categories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .page-store-details:not(.page-store-details--category-grid) .page-store-details__category-card--image {
+    padding: 12px;
+  }
+
+  .page-store-details:not(.page-store-details--category-grid) .page-store-details__category-card--image .MuiTypography-body2 {
+    display: none;
   }
 }
